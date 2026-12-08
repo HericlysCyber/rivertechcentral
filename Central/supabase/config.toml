@@ -1,0 +1,10 @@
+project_id = "vdocjqaskeucnrqdobyb"
+
+[functions.river-billing]
+verify_jwt = false
+
+[functions.dashboard-admin]
+verify_jwt = false
+
+[functions.produto-lookup]
+verify_jwt = false

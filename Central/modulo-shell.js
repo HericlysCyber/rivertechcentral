@@ -1,7 +1,7 @@
 
 async function protegerModulo(slug, nome){
   const {data:{session}} = await supabaseClient.auth.getSession();
-  if(!session){ location.href="login.html"; return null; }
+  if(!session){ location.href="login.html?next="+encodeURIComponent(location.pathname.split("/").pop()||"index.html"); return null; }
   const {data:access,error:accessError}=await supabaseClient.rpc("verificar_acesso_cliente");
   const a=Array.isArray(access)?access[0]:access;
   if(accessError || !a?.permitido){

@@ -1,10 +1,14 @@
+const PAGINAS_PERMITIDAS=["rh-ponto.html","rh.html","produtos.html","jornal.html","dashboard.html","cartazeamento.html","chatbot.html","index.html","financeiro.html"];
+function destino(){
+  const n=new URLSearchParams(location.search).get("next");
+  return PAGINAS_PERMITIDAS.includes(n)?n:"index.html";
+}
 async function go(){
   const {data:{session}}=await supabaseClient.auth.getSession();
   if(!session)return;
   const {data:a}=await supabaseClient.rpc("verificar_acesso_cliente");
   const access=Array.isArray(a)?a[0]:a;
-  if(access?.permitido) location.href="index.html";
-  else await supabaseClient.auth.signOut();
+  location.href=access?.permitido?destino():"financeiro.html";
 }
 go();
 
@@ -37,26 +41,10 @@ f.onsubmit=async e=>{
     return;
   }
 
-  if(!p.ativo){
-    await supabaseClient.auth.signOut();
-    msg.className="form-message error-message";
-    msg.textContent="Cliente bloqueado. Entre em contato com a River Tech.";
-    return;
-  }
-
   const {data:a,error:accessError}=await supabaseClient.rpc("verificar_acesso_cliente");
   const access=Array.isArray(a)?a[0]:a;
-  if(accessError || !access?.permitido){
-    await supabaseClient.auth.signOut();
-    const messages={
-      periodo_expirado:"Seu período de acesso terminou. Entre em contato com a River Tech.",
-      sem_periodo:"Seu acesso ainda não foi ativado. Entre em contato com a River Tech.",
-      bloqueio_manual:"Seu acesso está bloqueado. Entre em contato com a River Tech."
-    };
-    msg.className="form-message error-message";
-    msg.textContent=messages[access?.motivo]||"Seu acesso não está liberado.";
-    return;
-  }
-
-  location.href="index.html";
+  // Mesmo sem acesso aos módulos, o cliente mantém a sessão para consultar
+  // boletos e regularizar a conta na área financeira.
+  if(accessError || !access?.permitido){ location.href="financeiro.html"; return; }
+  location.href=destino();
 };

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Tech — Gestão de Produtos</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="central-extra.css"><link rel="stylesheet" href="river-theme.css"><link rel="stylesheet" href="produtos-extra.css">
+</head>
+<body>
+<main class="module-page">
+  <div class="module-top">
+    <a class="module-brand" href="index.html"><img src="img/logo.png" alt="River Tech"><span><b>RIVER TECH</b><small>GESTÃO DE PRODUTOS</small></span></a>
+    <div class="module-top-actions"><span class="badge" data-client-name></span><a class="back-central" href="index.html">← Voltar para a Central</a><button class="secondary" id="out">Sair</button></div>
+  </div>
+
+  <section class="hero"><span class="eyebrow">CONTROLE DE VALIDADE</span><h1>Gestão de Produtos</h1><p>Leia o código de barras, confirme a descrição e informe só a quantidade e a validade. Acompanhe o que vence primeiro.</p></section>
+
+  <nav class="rt-tabs" id="tabs">
+    <button type="button" class="on" data-tab="cadastro">Cadastro</button>
+    <button type="button" data-tab="gestao">Gestão <span class="rt-chip" id="tabCount">0</span></button>
+    <button type="button" data-tab="catalogo">Catálogo de produtos</button>
+  </nav>
+
+  <!-- CADASTRO -->
+  <section class="rt-panel" id="p-cadastro">
+    <div class="module-card">
+      <h2>Adicionar produto</h2>
+      <div class="gp-fonte" id="fonteInfo">Verificando a origem do cadastro de produtos…</div>
+      <div class="gp-scan">
+        <button type="button" class="ghost-btn" id="btnCamera">📷 Ler código de barras com a câmera</button>
+        <div class="gp-camera" id="boxCamera" hidden>
+          <video id="gpVideo" playsinline muted></video>
+          <div id="gpLeitorFallback"></div>
+          <p class="rt-note">Aponte para o código de barras. A câmera continua ligada para o próximo produto.</p>
+        </div>
+      </div>
+      <div class="gp-achado" id="achado" hidden></div>
+      <form id="form" class="rt-form" autocomplete="off">
+        <div class="field"><label for="codigo">Código</label><input id="codigo" placeholder="Digite ou use o leitor" required></div>
+        <div class="field wide"><label for="descricao">Descrição</label><input id="descricao" placeholder="Preenchida automaticamente ao ler o código" required></div>
+        <div class="field"><label for="quantidade">Quantidade</label><input id="quantidade" type="number" min="0" step="any" inputmode="decimal" placeholder="0" required></div>
+        <div class="field"><label for="validade">Validade</label><input id="validade" type="date" required></div>
+        <div class="field"><button class="primary-btn" type="submit" id="btnAdd">+ Adicionar produto</button></div>
+      </form>
+      <div id="msg" class="rt-msg" aria-live="polite"></div>
+      <p class="rt-note">Dica: com o leitor de código de barras, leia o código e aperte Enter — o cursor passa para o próximo campo. Mesmo código com a mesma validade é tratado como o mesmo lote e a quantidade é somada.</p>
+    </div>
+
+    <div class="module-card" style="margin-top:16px">
+      <h2>Importar planilha (CSV)</h2>
+      <p class="rt-note" style="margin:0 0 10px">Colunas: <b>código; descrição; quantidade; validade</b> (validade como dd/mm/aaaa). Exporte sua planilha do Excel como “CSV”.</p>
+      <div class="actions"><input id="csv" type="file" accept=".csv,text/csv,text/plain"><button class="ghost-btn" id="btnCsv" type="button">Importar</button></div>
+      <div id="csvMsg" class="rt-msg"></div>
+    </div>
+
+    <div class="module-card" style="margin-top:16px">
+      <h2>Adicionados nesta sessão</h2>
+      <div id="sessao" class="rt-empty">Nenhum produto adicionado ainda.</div>
+    </div>
+  </section>
+
+  <!-- GESTÃO -->
+  <section class="rt-panel" id="p-gestao" hidden>
+    <div class="rt-kpis" id="kpis"></div>
+    <div class="module-card">
+      <div class="rt-toolbar">
+        <div class="field grow"><label for="busca">Buscar</label><input id="busca" placeholder="Código ou descrição"></div>
+        <div class="field"><label for="filtro">Situação</label><select id="filtro"><option value="todos">Todos</option><option value="venc">Vencidos</option><option value="crit">Críticos</option><option value="aten">Atenção</option><option value="ok">Em dia</option></select></div>
+        <div class="field"><label for="limCrit">Crítico até (dias)</label><input id="limCrit" type="number" min="1" max="365" value="7"></div>
+        <div class="field"><label for="limAten">Atenção até (dias)</label><input id="limAten" type="number" min="2" max="730" value="30"></div>
+        <button class="ghost-btn" id="btnReload" type="button">↻ Atualizar</button>
+        <button class="ghost-btn" id="btnExport" type="button">Exportar CSV</button>
+      </div>
+      <div class="rt-table-wrap"><table class="rt-table"><thead><tr><th>Situação</th><th>Código</th><th>Descrição</th><th>Validade</th><th>Prazo</th><th>Quantidade</th><th></th></tr></thead><tbody id="lista"></tbody></table></div>
+      <div id="gMsg" class="rt-msg"></div>
+      <p class="rt-note">Ordenado do mais crítico para o menos crítico. Altere a quantidade diretamente na tabela (salva ao sair do campo). Use “Dar baixa” para remover um lote.</p>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO DA CENTRAL -->
+  <section class="rt-panel" id="p-catalogo" hidden>
+    <div class="module-card">
+      <h2>Catálogo de produtos da Central</h2>
+      <p class="rt-note" id="catNota" style="margin:0 0 12px">Carregando…</p>
+      <form id="formCat" class="rt-form" autocomplete="off">
+        <div class="field"><label for="catBarras">Código de barras</label><input id="catBarras" inputmode="numeric" placeholder="EAN / GTIN"></div>
+        <div class="field"><label for="catCodigo">Código interno</label><input id="catCodigo" placeholder="Opcional"></div>
+        <div class="field wide"><label for="catDescricao">Descrição</label><input id="catDescricao" required maxlength="120"></div>
+        <div class="field"><label for="catUnidade">Unidade</label><select id="catUnidade"><option>UN</option><option>KG</option><option>L</option><option>ML</option><option>PCT</option><option>CX</option><option>FD</option><option>PAR</option><option>DZ</option></select></div>
+        <div class="field"><label for="catPreco">Preço (R$)</label><input id="catPreco" inputmode="decimal" placeholder="0,00"></div>
+        <div class="field"><label for="catPromo">Preço promocional (R$)</label><input id="catPromo" inputmode="decimal" placeholder="Opcional"></div>
+        <div class="field"><label for="catPromoFim">Promoção válida até</label><input id="catPromoFim" type="date"></div>
+        <div class="field"><button class="primary-btn" type="submit" id="btnCat">Salvar produto</button></div>
+        <div class="field"><button class="ghost-btn" type="button" id="btnCatCancelar" hidden>Cancelar edição</button></div>
+      </form>
+      <div id="catMsg" class="rt-msg" aria-live="polite"></div>
+    </div>
+    <div class="module-card" style="margin-top:16px">
+      <h2>Importar planilha de produtos (CSV)</h2>
+      <p class="rt-note" style="margin:0 0 10px">Colunas: <b>codigo_barras; codigo; descricao; unidade; preco; preco_promocional; promocao_fim</b>. Exporte do seu sistema como “CSV”. Produtos já existentes (mesmo código de barras ou código) são atualizados.</p>
+      <div class="actions"><input id="catCsv" type="file" accept=".csv,text/csv,text/plain"><button class="ghost-btn" id="btnCatCsv" type="button">Importar</button><button class="ghost-btn" id="btnCatModelo" type="button">Baixar modelo</button></div>
+      <div id="catCsvMsg" class="rt-msg"></div>
+    </div>
+    <div class="module-card" style="margin-top:16px">
+      <div class="rt-toolbar"><div class="field grow"><label for="catBusca">Buscar no catálogo</label><input id="catBusca" placeholder="Código, código de barras ou descrição"></div><span class="rt-chip" id="catCount">0</span></div>
+      <div class="rt-table-wrap"><table class="rt-table"><thead><tr><th>Código de barras</th><th>Código</th><th>Descrição</th><th>Un.</th><th>Preço</th><th>Promoção</th><th></th></tr></thead><tbody id="catLista"></tbody></table></div>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="supabase.js"></script><script src="modulo-shell.js"></script><script src="leitor-codigo.js"></script><script src="produto-central.js"></script><script src="produtos.js"></script>
+</body></html>

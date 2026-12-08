@@ -1,0 +1,28 @@
+/* Controle RH V26 — abas novas */
+.rt-tabs{flex-wrap:wrap}
+.rt-checks{display:flex;flex-wrap:wrap;gap:8px 16px}
+.rt-check{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;color:#10213d;cursor:pointer}
+.rt-check input{width:auto;min-height:0;margin:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.rt-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.rt-chips .rt-mini.on{background:#0d47a1;color:#fff;border-color:#0d47a1}
+
+.rh-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:12px 0}
+.rh-kpi{padding:12px 14px;border-radius:14px;background:#f0f6ff;border:1px solid #d9e3f2}
+.rh-kpi>span{display:block;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#5b6b82}
+.rh-kpi strong{display:block;font-size:24px;color:#07224f;margin-top:2px}
+.rh-kpi small{font-size:12px;font-weight:700;color:#5b6b82}
+.rh-kpi.k-extra{background:#fff7ed;border-color:#fed7aa}.rh-kpi.k-extra strong{color:#c2410c}
+.rh-kpi.k-falta{background:#fef3f2;border-color:#f4c7c3}.rh-kpi.k-falta strong{color:#b42318}
+.rh-kpi.k-atraso,.rh-kpi.k-pend{background:#fffbeb;border-color:#fde68a}.rh-kpi.k-atraso strong,.rh-kpi.k-pend strong{color:#92400e}
+.rh-kpi.k-final{background:#07224f;border-color:#07224f}.rh-kpi.k-final>span{color:#9fb8e8}.rh-kpi.k-final strong,.rh-kpi.k-final strong *{color:#fff}
+
+.rh-chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.rh-ok{background:#e7f6ec;color:#14673a}.rh-extra{background:#ffedd5;color:#c2410c}.rh-devendo{background:#fee4e2;color:#b42318}
+.rh-falta{background:#fee4e2;color:#b42318}.rh-abonado{background:#e3eeff;color:#0d47a1}.rh-pend{background:#fef3c7;color:#92400e}
+.rh-info{background:#e3eeff;color:#0d47a1}.rh-neutro{background:#eef2f7;color:#5b6b82}
+.rh-pos{color:#14673a;font-weight:700}.rh-neg{color:#b42318;font-weight:700}
+.rt-table td.n,.rt-table th.n{text-align:right;white-space:nowrap}
+tr.rh-linha-neutro td{color:#7b8aa0}
+tr.rh-linha-falta td{background:#fff5f4 !important}
+@media (max-width:700px){.rh-kpi strong{font-size:20px}.rt-tabs button{padding:10px 12px;font-size:13px}}

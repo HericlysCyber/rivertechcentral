@@ -1,0 +1,215 @@
+/* =========================================================
+   RIVER TECH CENTRAL V26 — TEMA VISUAL (azul, laranja e branco)
+   Camada de estilo por cima do style.css e do central-extra.css.
+   Para voltar ao visual antigo basta remover o <link> deste arquivo.
+   Para mudar as cores, altere só as variáveis abaixo.
+   ========================================================= */
+
+:root {
+  --rt-azul-900: #07224f;
+  --rt-azul-800: #0a3277;
+  --rt-azul-700: #0d47a1;
+  --rt-azul-600: #1565d8;
+  --rt-azul-100: #e3eeff;
+  --rt-azul-50:  #f0f6ff;
+  --rt-laranja-600: #ea580c;
+  --rt-laranja-500: #f97316;
+  --rt-laranja-100: #ffedd5;
+  --rt-laranja-50:  #fff7ed;
+  --rt-texto: #10213d;
+  --rt-suave: #5b6b82;
+  --rt-borda: #d9e3f2;
+  --rt-fundo: #f4f8fe;
+  --rt-raio: 16px;
+  --rt-sombra: 0 10px 30px rgba(7, 34, 79, .08);
+  --rt-sombra-forte: 0 18px 44px rgba(7, 34, 79, .16);
+}
+
+[hidden] { display: none !important; }
+
+body {
+  color: var(--rt-texto);
+  background:
+    radial-gradient(900px 380px at 100% -80px, rgba(249, 115, 22, .09), transparent 70%),
+    radial-gradient(900px 420px at -10% -120px, rgba(21, 101, 216, .10), transparent 70%),
+    var(--rt-fundo);
+}
+
+/* ---------- cabeçalho ---------- */
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--rt-borda);
+  box-shadow: 0 2px 14px rgba(7, 34, 79, .05);
+  position: sticky;
+}
+header::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rt-azul-700) 0%, var(--rt-azul-600) 62%, var(--rt-laranja-500) 100%);
+}
+.brand b, .brand strong { color: var(--rt-azul-900); letter-spacing: 1.8px; }
+.brand small { color: var(--rt-laranja-600); font-weight: 800; }
+
+/* ---------- selos e etiquetas ---------- */
+.badge {
+  background: var(--rt-azul-100);
+  color: var(--rt-azul-800);
+  border: 1px solid #c9dcfb;
+}
+.eyebrow { color: var(--rt-laranja-600); letter-spacing: 2px; }
+
+/* ---------- botões ---------- */
+.primary-btn, .rt-primary, button.primary {
+  background: linear-gradient(180deg, var(--rt-laranja-500), var(--rt-laranja-600));
+  color: #fff;
+  border: 0;
+  box-shadow: 0 6px 16px rgba(234, 88, 12, .30);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.primary-btn:hover, .rt-primary:hover, button.primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(234, 88, 12, .38);
+  filter: brightness(1.04);
+}
+.primary-btn:disabled { filter: grayscale(.4); opacity: .65; box-shadow: none; transform: none; }
+.ghost-btn, .secondary {
+  background: #fff;
+  color: var(--rt-azul-800);
+  border: 1px solid #c4d6f2;
+}
+.ghost-btn:hover, .secondary:hover { background: var(--rt-azul-50); border-color: var(--rt-azul-600); }
+.icon-button:hover { background: var(--rt-azul-50); color: var(--rt-azul-700); }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgba(249, 115, 22, .45);
+  outline-offset: 2px;
+}
+
+/* ---------- campos ---------- */
+input, select, textarea { border-color: var(--rt-borda); }
+input:focus, select:focus, textarea:focus {
+  border-color: var(--rt-azul-600);
+  box-shadow: 0 0 0 3px rgba(21, 101, 216, .15);
+  outline: none;
+}
+label { color: var(--rt-azul-900); }
+
+/* ---------- faixa principal (hero) ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, var(--rt-azul-900) 0%, var(--rt-azul-700) 62%, var(--rt-azul-600) 100%);
+  border: 0;
+  border-radius: 24px;
+  box-shadow: var(--rt-sombra-forte);
+  color: #fff;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  right: -90px; top: -110px;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(249, 115, 22, .95), rgba(249, 115, 22, 0) 68%);
+  opacity: .85;
+  pointer-events: none;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 160px; height: 6px;
+  border-radius: 0 6px 0 0;
+  background: var(--rt-laranja-500);
+}
+.hero > * { position: relative; z-index: 1; }
+.hero h1, .hero h2 { color: #fff; }
+.hero p { color: #d4e3ff; }
+.hero .eyebrow { color: #ffb36b; }
+
+/* ---------- avisos de acesso ---------- */
+.access-notice { background: #fff; border-color: var(--rt-borda); border-left: 4px solid var(--rt-azul-600); }
+.access-notice.warning { background: var(--rt-laranja-50); border-color: #fed7aa; border-left-color: var(--rt-laranja-500); color: #7c3a0a; }
+
+/* ---------- cartões dos módulos (home) ---------- */
+.module {
+  position: relative;
+  border: 1px solid var(--rt-borda);
+  border-radius: var(--rt-raio);
+  box-shadow: var(--rt-sombra);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  overflow: hidden;
+}
+.module::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--rt-azul-600), var(--rt-laranja-500));
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+a.module:hover { transform: translateY(-4px); box-shadow: var(--rt-sombra-forte); border-color: #b9d0f7; }
+a.module:hover::before { opacity: 1; }
+.module b {
+  display: inline-grid;
+  place-items: center;
+  width: 54px; height: 54px;
+  border-radius: 14px;
+  background: var(--rt-laranja-50);
+  border: 1px solid #fed7aa;
+  font-size: 26px;
+}
+.module span { color: var(--rt-azul-600); letter-spacing: .8px; }
+.module h3 { color: var(--rt-azul-900); }
+.module em { color: var(--rt-laranja-600); font-style: normal; font-weight: 900; }
+.module.disabled b { background: #f1f5f9; border-color: #e2e8f0; }
+.module.disabled span { color: var(--rt-laranja-600); }
+
+/* ---------- páginas de módulo ---------- */
+.module-top .brand strong { color: var(--rt-azul-900); }
+.module-card {
+  border: 1px solid var(--rt-borda);
+  border-radius: var(--rt-raio);
+  box-shadow: var(--rt-sombra);
+}
+.module-card h2 { color: var(--rt-azul-900); }
+
+.rt-tabs { border-bottom: 1px solid var(--rt-borda); }
+.rt-tabs button { color: var(--rt-suave); }
+.rt-tabs button:hover { color: var(--rt-azul-700); background: var(--rt-azul-50); }
+.rt-tabs button.on { color: var(--rt-azul-700); border-bottom-color: var(--rt-laranja-500); }
+.rt-chip { background: var(--rt-laranja-100); color: var(--rt-laranja-600); font-weight: 800; }
+
+.rt-kpi { border: 1px solid var(--rt-borda); border-radius: 14px; box-shadow: var(--rt-sombra); }
+.rt-kpi.sel { outline-color: var(--rt-laranja-500); }
+.rt-kpi span { color: var(--rt-suave); }
+
+.rt-table-wrap { border: 1px solid var(--rt-borda); border-radius: 14px; box-shadow: var(--rt-sombra); }
+.rt-table th { background: var(--rt-azul-900); color: #dbe8ff; border-bottom: 0; }
+.rt-table tbody tr:nth-child(even) td { background: #f8fbff; }
+.rt-table tbody tr:hover td { background: var(--rt-azul-50); }
+.rt-mini { border: 1px solid #c4d6f2; background: #fff; color: var(--rt-azul-800); border-radius: 8px; padding: 4px 10px; font-weight: 700; cursor: pointer; font-size: 12px; min-height: 0; }
+.rt-mini:hover { background: var(--rt-azul-50); }
+.rt-mini.danger { color: #b42318; border-color: #f4c7c3; }
+.rt-mini.danger:hover { background: #fef3f2; }
+.rt-empty { text-align: center; color: var(--rt-suave); padding: 22px !important; }
+.rt-msg.ok, .rt-msg.ok-msg { color: #14673a; }
+.rt-note { color: var(--rt-suave); }
+
+/* ---------- tela de acesso (login) ---------- */
+.auth {
+  background:
+    radial-gradient(700px 400px at 90% 0%, rgba(249, 115, 22, .20), transparent 70%),
+    linear-gradient(135deg, var(--rt-azul-900), var(--rt-azul-700) 70%, var(--rt-azul-600));
+}
+.auth .card { border: 0; border-radius: 24px; border-top: 6px solid var(--rt-laranja-500); box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+.auth .card button:not(.secondary):not(.link-btn) {
+  background: linear-gradient(180deg, var(--rt-laranja-500), var(--rt-laranja-600));
+  color: #fff;
+  box-shadow: 0 6px 16px rgba(234, 88, 12, .30);
+}
+
+/* ---------- rolagem e rodapé ---------- */
+::selection { background: rgba(249, 115, 22, .25); }

@@ -1,0 +1,62 @@
+
+/* River Tech Dashboard — acabamento visual V25 */
+.dashboard-page{max-width:1480px;margin:0 auto;padding:22px clamp(14px,2.5vw,34px) 48px}
+.dashboard-page .module-top{margin-bottom:20px}
+.dashboard-page .dashboard-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin:24px 0 16px}
+.dashboard-page .dashboard-section-heading h1,.dashboard-page .dashboard-section-heading h2{letter-spacing:-.035em}
+.dashboard-page .module-card{border:1px solid #e1eaf2;border-radius:18px;box-shadow:0 8px 24px rgba(21,55,82,.055);padding:clamp(16px,2vw,24px);margin-bottom:18px;background:#fff}
+.dashboard-page .card-heading,.dashboard-page .dashboard-subsection-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:16px}
+.dashboard-page .card-heading h2,.dashboard-page .dashboard-subsection-heading h2{margin:0 0 5px;font-size:17px;color:#163047}
+.dashboard-page .card-heading small,.dashboard-page .dashboard-subsection-heading small{color:#718397;line-height:1.5}
+.dashboard-page .dashboard-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 22px}
+.dashboard-page .dashboard-kpi,.dashboard-page .dashboard-empty-card{min-width:0;border:1px solid #e2eaf1;border-radius:16px;padding:18px;background:linear-gradient(180deg,#fff,#f8fbfd);display:flex;flex-direction:column;gap:8px}
+.dashboard-page .dashboard-kpi strong,.dashboard-page .dashboard-empty-card strong{font-size:clamp(19px,2vw,27px);line-height:1.15;color:#123d5c;overflow-wrap:anywhere}
+.dashboard-page .dashboard-kpi small,.dashboard-page .dashboard-empty-card small{color:#60768a;font-weight:700}
+.dashboard-page .dashboard-kpi span,.dashboard-page .dashboard-empty-card span{color:#8494a3;font-size:12px;line-height:1.4}
+.dashboard-page .dashboard-goal-indicators{margin-top:22px}
+.dashboard-page .goal-settings-panel{border:1px solid #dce7f0;border-radius:16px;background:#f8fbfe;margin:20px 0;padding:0;overflow:hidden}
+.dashboard-page .goal-settings-panel>summary{cursor:pointer;padding:17px 20px;font-weight:800;color:#17486b;list-style:none}
+.dashboard-page .goal-settings-panel>summary::-webkit-details-marker{display:none}
+.dashboard-page .goal-settings-content{padding:0 20px 22px}
+.dashboard-page .goal-department-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px;border:1px solid #e2eaf1;border-radius:10px;background:#fff;margin:7px 0}
+.dashboard-page .goal-department-row input{width:100px;max-width:30vw;padding:8px;border:1px solid #cad8e4;border-radius:8px}
+.dashboard-page .dashboard-calendar-panel{border-top:1px solid #dce7f0;margin-top:24px;padding-top:22px}
+.dashboard-page .dashboard-calendar-panel h3{margin:0 0 10px;color:#17486b;font-size:15px}
+.dashboard-page .calendar-switch{display:flex;align-items:center;gap:8px}
+.dashboard-page .calendar-switch input{width:auto}
+.dashboard-page .calendar-exception-form{margin-top:24px}
+.dashboard-page .calendar-exception-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;margin:7px 0;border:1px solid #e2eaf1;border-radius:10px;background:#fff}
+.dashboard-page .dashboard-table-wrap{width:100%;overflow:auto;border:1px solid #e5edf3;border-radius:12px}
+.dashboard-page .dashboard-table{width:100%;border-collapse:separate;border-spacing:0;min-width:620px}
+.dashboard-page .dashboard-table th{background:#f3f7fa;color:#496276;font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.dashboard-page .dashboard-table th,.dashboard-page .dashboard-table td{padding:12px 14px;border-bottom:1px solid #edf1f5;text-align:left}
+.dashboard-page .dashboard-table tbody tr:last-child td{border-bottom:0}
+.dashboard-page .dashboard-table tbody tr:hover{background:#f8fbfd}
+.dashboard-page .dashboard-stock-alerts{border-top:3px solid #e6a13b}
+.dashboard-page .stock-alert-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+.dashboard-page .stock-alert-card{display:flex;align-items:center;gap:12px;padding:15px;border:1px solid #e7edf2;border-radius:13px;background:#fbfcfd}
+.dashboard-page .stock-alert-card strong{display:block;font-size:23px;color:#173e5a}
+.dashboard-page .stock-alert-icon{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:11px;background:#fff2dc;color:#a7650a;font-weight:900}
+.dashboard-page .ranking,.dashboard-page .categories{display:grid;gap:10px}
+.dashboard-page .ranking>*,.dashboard-page .categories>*{border:1px solid #e6edf3;border-radius:12px;padding:13px 15px;background:#fff}
+.dashboard-page .product-pagination{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.dashboard-page .dashboard-form-grid{align-items:end}
+.dashboard-page .dashboard-form-grid .field{min-width:0}
+.dashboard-page .dashboard-report-actions{display:flex;gap:10px;flex-wrap:wrap}
+.dashboard-page button{transition:transform .15s ease,box-shadow .15s ease}
+.dashboard-page button:hover{transform:translateY(-1px)}
+.dashboard-page .dash-help-text{display:block;color:#718397;line-height:1.55;margin-top:12px}
+.dashboard-page .dashboard-area[hidden]{display:none!important}
+.dashboard-page canvas{display:block;width:100%;height:260px}
+@media(max-width:900px){.dashboard-page .dashboard-kpis,.dashboard-page .stock-alert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.dashboard-page{padding:12px 10px 32px}.dashboard-page .dashboard-kpis,.dashboard-page .stock-alert-grid{grid-template-columns:1fr 1fr;gap:8px}.dashboard-page .dashboard-kpi,.dashboard-page .dashboard-empty-card{padding:13px}.dashboard-page .dashboard-kpi strong{font-size:18px}.dashboard-page .calendar-exception-item{align-items:flex-start;flex-direction:column}.dashboard-page .product-pagination{align-items:flex-start;flex-direction:column}}
+@media print{
+  body{background:#fff!important}
+  .dashboard-page{max-width:none;padding:0}
+  .module-top,.dashboard-tabs,.dashboard-report-actions,button,.goal-settings-panel,.dashboard-import-form{display:none!important}
+  .dashboard-page .module-card{box-shadow:none;border:1px solid #d7dfe6;break-inside:avoid}
+  .dashboard-page .dashboard-area[hidden]{display:none!important}
+  .dashboard-page .dashboard-table-wrap{overflow:visible}
+  .dashboard-page .dashboard-table{min-width:0;font-size:10px}
+  .dashboard-page canvas{max-height:220px}
+}

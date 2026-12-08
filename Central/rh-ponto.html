@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Tech — Terminal de Ponto</title>
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ponto"><meta name="theme-color" content="#0f2a44"><link rel="manifest" href="rh-ponto.webmanifest">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="central-extra.css">
+</head>
+<body style="background:#0f2a44">
+<main class="kiosk">
+  <a class="k-back" href="rh.html">🔒 Área do gestor (PIN)</a>
+  <div class="k-emp" id="emp">Terminal de ponto</div>
+  <div class="k-clock" id="clock">--:--:--</div>
+  <div class="k-date" id="date"></div>
+  <input class="k-scan" id="scan" type="text" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Aproxime o cartão do leitor" aria-label="Código do cartão">
+  <div class="k-result" id="result" aria-live="assertive"><span>Aguardando leitura do cartão…</span></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="supabase.js"></script><script src="modulo-shell.js"></script><script src="rh-ponto.js"></script>
+</body></html>

@@ -1,1095 +1,344 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>River Tech - Cartazeamento</title>
-
-  <link
-  rel="icon"
-  type="image/png"
-  href="{{ url_for('static', filename='img/logo.png') }}"
->
-
-  <style>
-  * {
-    box-sizing: border-box;
-  }
-
-  :root {
-    --azul: #0066cc;
-    --azul-escuro: #003f7f;
-    --azul-claro: #eef6ff;
-    --fundo: #f3f6fa;
-    --texto: #1d2733;
-    --texto-suave: #6b7785;
-    --borda: #dfe5ec;
-    --branco: #ffffff;
-    --verde: #16a36a;
-  }
-
-  body {
-    font-family: Arial, Helvetica, sans-serif;
-    margin: 0;
-    padding: 32px 16px 50px;
-    background:
-      linear-gradient(
-        180deg,
-        #eef4fa 0%,
-        #f7f9fc 45%,
-        #f3f6fa 100%
-      );
-    color: var(--texto);
-  }
-
-  .pagina {
-    width: 100%;
-    max-width: 760px;
-    margin: 0 auto;
-  }
-
-  /* =====================================================
-     CABEÇALHO
-     ===================================================== */
-
-  h2 {
-    margin: 0;
-    color: var(--azul-escuro);
-    text-align: center;
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-  }
-
-  h2::after {
-    content: "";
-    display: block;
-    width: 55px;
-    height: 4px;
-    margin: 10px auto 28px;
-    border-radius: 10px;
-    background: var(--azul);
-  }
-
-/* =====================================================
-   CABEÇALHO RIVER TECH
-   ===================================================== */
-
-.cabecalho {
-  text-align: center;
-  margin-bottom: 28px;
-}
-
-.logo-river {
-  display: block;
-  width: 85px;
-  max-width: 85%;
-  height: auto;
-  margin: 0 auto 10px;
-}
-
-.cabecalho h2 {
-  margin-bottom: 0;
-}
-
-.cabecalho h2::after {
-  margin: 10px auto 10px;
-}
-
-.subtitulo {
-  margin: 0;
-  color: #7a8795;
-  font-size: 13px;
-  font-weight: 500;
-}
-
-  /* =====================================================
-     PAINEL DE CONFIGURAÇÕES
-     ===================================================== */
-
-  .configuracoes {
-    background: var(--branco);
-    border: 1px solid var(--borda);
-    border-radius: 16px;
-    padding: 22px;
-    box-shadow:
-      0 8px 25px rgba(31, 52, 73, 0.07),
-      0 2px 6px rgba(31, 52, 73, 0.04);
-  }
-
-  .configuracoes::before {
-    content: "CONFIGURAÇÕES DA PLACA";
-    display: block;
-    margin-bottom: 18px;
-    color: var(--azul-escuro);
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-  }
-
-  label {
-    display: block;
-    margin-top: 14px;
-    margin-bottom: 7px;
-    color: #344454;
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  input,
-  select {
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 13px;
-    border: 1px solid #d4dce5;
-    border-radius: 9px;
-    outline: none;
-    background: #fff;
-    color: #263442;
-    font-family: inherit;
-    font-size: 14px;
-    transition:
-      border-color 0.2s ease,
-      box-shadow 0.2s ease,
-      background 0.2s ease;
-  }
-
-  input:hover,
-  select:hover {
-    border-color: #b8c5d3;
-  }
-
-  input:focus,
-  select:focus {
-    border-color: var(--azul);
-    background: #fbfdff;
-    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.10);
-  }
-
-  /* =====================================================
-     PRODUTO
-     ===================================================== */
-
-  #produtosContainer {
-    margin-top: 18px;
-  }
-
-  .produto-bloco {
-    position: relative;
-    background: var(--branco);
-    border: 1px solid var(--borda);
-    border-radius: 16px;
-    padding: 22px;
-    margin-top: 16px;
-    box-shadow:
-      0 7px 22px rgba(31, 52, 73, 0.06),
-      0 2px 5px rgba(31, 52, 73, 0.03);
-  }
-
-  .produto-bloco h4 {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    margin: 0 0 17px;
-    color: var(--azul-escuro);
-    font-size: 17px;
-    font-weight: 800;
-  }
-
-  .produto-bloco h4::before {
-    content: "";
-    width: 7px;
-    height: 22px;
-    border-radius: 5px;
-    background: var(--azul);
-  }
-
-  .linha-campos {
-    display: flex;
-    gap: 12px;
-  }
-
-  .campo {
-    flex: 1;
-  }
-
-  .campo-pequeno {
-    width: 120px;
-  }
-
-  /* =====================================================
-     OBSERVAÇÃO
-     ===================================================== */
-
-  .observacao {
-    margin-top: 12px;
-    padding: 10px 12px;
-    background: var(--azul-claro);
-    border-left: 4px solid var(--azul);
-    border-radius: 7px;
-    color: var(--texto-suave);
-    font-size: 12px;
-  }
-
-  /* =====================================================
-     BOTÃO ADICIONAR
-     ===================================================== */
-
-  #btnAdicionar {
-    display: block;
-    width: 100%;
-    margin-top: 16px;
-    padding: 12px 16px;
-    border: 1px dashed #7faed8;
-    border-radius: 10px;
-    background: #f8fbff;
-    color: var(--azul);
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    transition:
-      background 0.2s ease,
-      border-color 0.2s ease,
-      transform 0.15s ease;
-  }
-
-  #btnAdicionar:hover {
-    background: #edf6ff;
-    border-color: var(--azul);
-  }
-
-  #btnAdicionar:active {
-    transform: scale(0.99);
-  }
-
-  /* =====================================================
-     BOTÃO PRINCIPAL
-     ===================================================== */
-
-  #btnImprimir {
-    display: block;
-    width: 100%;
-    margin-top: 24px;
-    padding: 15px 20px;
-    border: none;
-    border-radius: 11px;
-    background: linear-gradient(
-      135deg,
-      #0066cc,
-      #0055aa
-    );
-    color: white;
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: 0.2px;
-    cursor: pointer;
-    box-shadow:
-      0 6px 14px rgba(0, 102, 204, 0.22);
-    transition:
-      transform 0.15s ease,
-      box-shadow 0.2s ease;
-  }
-
-  #btnImprimir:hover {
-    transform: translateY(-1px);
-    box-shadow:
-      0 9px 20px rgba(0, 102, 204, 0.27);
-  }
-
-  #btnImprimir:active {
-    transform: translateY(0);
-  }
-
-  /* =====================================================
-     BOTÃO BAIXAR
-     ===================================================== */
-
-  #btnBaixar {
-    display: block;
-    margin: 14px auto 0;
-    padding: 8px 12px;
-    border: none;
-    background: transparent;
-    color: #687685;
-    font-size: 12px;
-    text-decoration: underline;
-    cursor: pointer;
-    transition: color 0.2s ease;
-  }
-
-  #btnBaixar:hover {
-    color: var(--azul);
-  }
-
-  /* =====================================================
-     RESPONSIVIDADE
-     ===================================================== */
-
-  @media (max-width: 600px) {
-
-    body {
-      padding: 22px 12px 40px;
-    }
-
-    h2 {
-      font-size: 25px;
-    }
-
-    .configuracoes,
-    .produto-bloco {
-      padding: 17px;
-      border-radius: 13px;
-    }
-
-    .linha-campos {
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .campo-pequeno {
-      width: 100%;
-    }
-
-    #btnImprimir {
-      padding: 14px;
-    }
-  }
-
-  @media (max-width: 400px) {
-
-    body {
-      padding-left: 10px;
-      padding-right: 10px;
-    }
-
-    h2 {
-      font-size: 23px;
-    }
-
-    .configuracoes,
-    .produto-bloco {
-      padding: 15px;
-    }
-  }
-
-  /* =====================================================
-   RODAPÉ
-   ===================================================== */
-
-.rodape {
-  margin-top: 24px;
-  text-align: center;
-  color: #8995a3;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-}
-
-/* =====================================================
-   GRUPOS DO PRODUTO
-   ===================================================== */
-
-.grupo-campos {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid #edf0f4;
-}
-
-.grupo-campos:first-of-type {
-  margin-top: 0;
-  padding-top: 0;
-  border-top: none;
-}
-
-.titulo-grupo {
-  margin-bottom: 10px;
-  color: #7a8795;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.observacao + .titulo-grupo {
-  margin-top: 0;
-}
-
-label span {
-  color: #9aa5b1;
-  font-size: 11px;
-  font-weight: 400;
-}
-
-.grupo-precos {
-  background: #f8fafc;
-  margin-left: -6px;
-  margin-right: -6px;
-  padding: 14px 12px;
-  border: 1px solid #e8edf2;
-  border-radius: 10px;
-}
-
-.grupo-precos .titulo-grupo {
-  color: #0066cc;
-}
-
-.grupo-precos input {
-  font-size: 15px;
-  font-weight: 600;
-}
-
-.grupo-precos .campo:last-child input {
-  border-color: #b8d4ef;
-  background: #fafdff;
-}
-
-@media (max-width: 600px) {
-
-  .grupo-campos {
-    margin-top: 16px;
-    padding-top: 14px;
-  }
-
-  .grupo-precos {
-    margin-left: -3px;
-    margin-right: -3px;
-  }
-}
-
-/* =====================================================
-   INFORMAÇÃO DO TAMANHO
-   ===================================================== */
-
-.info-tamanho {
-  margin-top: 12px;
-  padding: 10px 12px;
-  border-radius: 9px;
-  background: #f5f9fd;
-  border: 1px solid #e2ebf3;
-  color: #617181;
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-.info-tamanho strong {
-  color: #0066cc;
-  font-weight: 800;
-}
-
-/* =====================================================
-   DESTAQUE DOS PREÇOS
-   ===================================================== */
-
-.grupo-precos .linha-campos {
-  align-items: flex-end;
-}
-
-.grupo-precos .campo {
-  position: relative;
-}
-
-.grupo-precos .campo:first-child input {
-  color: #7d8791;
-  background: #f4f6f8;
-  text-decoration: line-through;
-  font-weight: 500;
-}
-
-.grupo-precos .campo:last-child input {
-  min-height: 50px;
-  border: 2px solid #0066cc;
-  background: #f8fbff;
-  color: #003f7f;
-  font-size: 18px;
-  font-weight: 800;
-}
-
-.grupo-precos .campo:last-child input:focus {
-  border-color: #0055aa;
-  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.12);
-}
-
-.grupo-precos .campo:last-child label {
-  color: #0066cc;
-  font-weight: 800;
-}
-
-.produtos-cabecalho {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 22px;
-  margin-bottom: 4px;
-}
-
-.produtos-titulo {
-  color: #344454;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-
-.contador-produtos {
-  padding: 5px 10px;
-  border-radius: 20px;
-  background: #eaf4ff;
-  color: #0066cc;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartazeamento</title>
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='img/logo.png') }}">
+<style>
+*{box-sizing:border-box}
+:root{--azul:#1264d8;--azul2:#0b3d91;--fundo:#f3f6fa;--texto:#1f2937;--suave:#718096;--borda:#e1e7ef;--branco:#fff;--laranja:#f26b4f}
+body{margin:0;background:var(--fundo);font-family:Arial,Helvetica,sans-serif;color:var(--texto)}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr);background:#f7f9fc}
+.sidebar{position:sticky;top:0;height:100vh;background:linear-gradient(180deg,#111827 0%,#17233a 100%);color:#fff;padding:22px 14px;display:flex;flex-direction:column;z-index:20}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 10px 28px}.brand-icon{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#0b66ff,#2d86ff);display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 7px 18px #0003}.brand-title{font-size:16px;font-weight:800}.brand-sub{font-size:12px;color:#aebbd0;margin-top:3px}
+.nav{display:flex;flex-direction:column;gap:6px}.nav button{width:100%;border:0;background:transparent;color:#cbd5e1;text-align:left;padding:13px 14px;border-radius:10px;font:700 14px Arial;cursor:pointer;display:flex;align-items:center;gap:12px}.nav button:hover{background:#ffffff10;color:#fff}.nav button.ativo{background:#1264e8;color:#fff;box-shadow:0 8px 18px #0066cc33}.nav .icone{width:20px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto;padding:13px 10px 5px;color:#9eabc0;font-size:11px;line-height:1.45;border-top:1px solid #ffffff14}
+.conteudo{min-width:0;padding:22px 24px 35px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:18px}.titulo h1{margin:0;font-size:24px;color:#26364a}.titulo p{margin:5px 0 0;color:var(--suave);font-size:13px}.status{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--borda);border-radius:999px;padding:8px 12px;color:#667085;font-size:11px;font-weight:700}.bolinha{width:8px;height:8px;border-radius:50%;background:#16a36a;box-shadow:0 0 0 4px #16a36a18}
+.layout-principal{display:grid;grid-template-columns:minmax(350px,1fr) minmax(320px,460px);gap:20px;align-items:start}.painel{background:#fff;border:1px solid var(--borda);border-radius:16px;box-shadow:0 8px 25px #1f344912}.painel-cab{padding:17px 19px;border-bottom:1px solid #edf0f4;display:flex;align-items:center;justify-content:space-between;gap:12px}.painel-cab h2{font-size:13px;letter-spacing:.9px;margin:0;color:#334155}.painel-cab span{font-size:11px;color:#9aa5b1}.painel-corpo{padding:18px}.campo{margin-bottom:15px}.campo label{display:block;font-size:12px;font-weight:800;color:#526170;margin:0 0 7px}.campo input,.campo select{width:100%;min-height:43px;padding:10px 12px;border:1px solid #d4dce5;border-radius:9px;background:#fff;outline:none;color:#263442;font:14px Arial}.campo input:focus,.campo select:focus{border-color:#1264d8;box-shadow:0 0 0 3px #1264d81a}.linha{display:grid;grid-template-columns:1fr 1fr;gap:12px}.info-tamanho{padding:10px 12px;border:1px solid #e2ebf3;background:#f5f9fd;border-radius:9px;color:#617181;font-size:11px;line-height:1.4;margin-bottom:15px}.info-tamanho strong{color:#1264d8}
+.produtos-cab{display:flex;justify-content:space-between;align-items:center;margin:20px 0 8px}.produtos-tit{font-size:11px;font-weight:900;letter-spacing:1px;color:#526170}.contador{background:#eaf4ff;color:#1264d8;border-radius:20px;padding:5px 9px;font-size:10px;font-weight:900}.produto{border:1px solid #e1e7ef;border-radius:13px;padding:15px;margin-top:10px;background:#fbfcfe}.produto-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.produto-head strong{font-size:13px;color:#334155}.produto-num{background:#eef6ff;color:#1264d8;border-radius:7px;padding:5px 8px;font-size:10px;font-weight:900}.produto .campo{margin-bottom:11px}.produto .campo:last-child{margin-bottom:0}.acoes-form{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:15px}.btn-add{padding:12px;border:1px dashed #8bb4df;background:#f8fbff;color:#1264d8;border-radius:10px;font-weight:800;cursor:pointer}.btn-gerar{padding:13px 18px;border:0;border-radius:10px;background:linear-gradient(135deg,#1264d8,#0750b6);color:#fff;font-weight:900;cursor:pointer;box-shadow:0 7px 16px #1264d833}.btn-gerar:hover{transform:translateY(-1px)}
+.preview-painel{position:sticky;top:18px}.preview-area{min-height:720px;padding:17px;display:flex;flex-direction:column;background:#e9eef4}.preview-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.preview-meta strong{font-size:12px;color:#526170}.preview-meta span{font-size:10px;color:#8b97a6}.preview-stage{flex:1;min-height:650px;display:flex;align-items:center;justify-content:center;padding:12px;background:repeating-linear-gradient(45deg,#e7ecf2,#e7ecf2 8px,#e3e8ee 8px,#e3e8ee 16px);border-radius:12px;overflow:auto}.preview-stage img{display:block;width:min(100%,390px);max-height:650px;object-fit:contain;background:#fff;box-shadow:0 12px 30px #26364a2b;border-radius:2px}.preview-loading{color:#7b8795;font-size:12px;text-align:center}.preview-rodape{padding-top:10px;font-size:10px;color:#8a96a4;text-align:center}
+.secao-alternativa{display:none}.alternativa{max-width:760px}.alternativa .caixa{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:30px;text-align:center;box-shadow:0 8px 25px #1f344912}.alternativa h2{margin:0 0 10px;color:#26364a}.alternativa p{color:#718096;font-size:13px;line-height:1.6}.voltar-menu{margin-top:20px}
+@media(max-width:1050px){.layout-principal{grid-template-columns:1fr}.preview-painel{position:static}.preview-area{min-height:620px}.preview-stage{min-height:530px}.preview-stage img{max-height:500px}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.sidebar{position:sticky;height:auto;padding:9px 10px;top:0}.brand{padding:3px 7px 9px}.brand-icon{width:34px;height:34px}.nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav button{padding:9px 5px;justify-content:center;text-align:center;flex-direction:column;gap:3px;font-size:9px}.nav .icone{font-size:15px}.sidebar-bottom{display:none}.conteudo{padding:14px 10px 25px}.topbar{align-items:flex-start}.titulo h1{font-size:20px}.status{display:none}.linha{grid-template-columns:1fr}.acoes-form{grid-template-columns:1fr}.preview-area{min-height:500px}.preview-stage{min-height:410px}.preview-stage img{width:min(100%,330px);max-height:400px}}
 </style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/modulo_codigo.css') }}">
 </head>
-
 <body>
-<div id="authGate" style="position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#f3f6fa;padding:24px;font-family:Arial,sans-serif;text-align:center"><div style="max-width:430px;background:#fff;border:1px solid #dfe5ec;border-radius:16px;padding:28px;box-shadow:0 12px 35px rgba(31,52,73,.10)"><div style="font-size:30px">🔐</div><h2 style="margin:8px 0;color:#003f7f">Validando acesso</h2><p id="authMessage" style="margin:0;color:#6b7785;line-height:1.5">Aguardando a autenticação da Central...</p></div></div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-icon">▱</div><div><div class="brand-title">Cartazeamento</div><div class="brand-sub">Painel de criação</div></div></div>
+    <nav class="nav">
+      <button class="ativo" id="navCriar" onclick="mostrarSecao('criar')"><span class="icone">🏷️</span><span>Cartazeamento</span></button>
+      <button id="navCodigo" onclick="mostrarSecao('codigo')"><span class="icone">▥</span><span>Gerar por Código</span></button>
+      <button id="navSolicitacao" onclick="mostrarSecao('solicitacao')"><span class="icone">♧</span><span>Solicitação da Loja</span></button>
+      <button id="navErp" onclick="mostrarSecao('erp')"><span class="icone">⚙</span><span>Conexões de ERP</span></button>
+      <button onclick="voltarAoMenu()"><span class="icone">←</span><span>Voltar ao menu</span></button>
+    </nav>
+    <div class="sidebar-bottom">O módulo foi reorganizado para criação no centro e conferência visual ao vivo à direita.</div>
+  </aside>
 
-  <div class="pagina">
+  <main class="conteudo">
+    <section id="secaoCriar">
+      <div id="origemSolicitacao" class="sl-banner" style="display:none">
+        <span id="origemTexto"></span>
+        <span class="sl-banner-acoes">
+          <button type="button" class="sl-btn-mini" onclick="SL.marcarOrigemImpressa()">Marcar como impresso</button>
+          <button type="button" class="sl-btn-mini sl-btn-claro" onclick="SL.fecharOrigem()">Fechar aviso</button>
+        </span>
+      </div>
+      <div class="topbar"><div class="titulo"><h1>Criação de placa</h1><p>Monte a placa e acompanhe a prévia em tempo real.</p></div><div class="status"><i class="bolinha"></i> Prévia ao vivo</div></div>
+      <div class="layout-principal">
+        <section class="painel">
+          <div class="painel-cab"><h2>CONFIGURAÇÃO DA PLACA</h2><span>Passo 1</span></div>
+          <div class="painel-corpo">
+            <div class="linha">
+              <div class="campo"><label>Tamanho da placa</label><select id="tamanho" onchange="mudarTamanho()"><option value="P">P — até 9 por folha A4</option><option value="M">M — até 2 por folha A4</option><option value="G" selected>G — 1 folha A4 inteira</option><option value="GG">GG — 2 folhas coladas (horizontal)</option><option value="XG">XG — 4 folhas coladas (vertical)</option><option value="GH">G Horizontal — 1 por folha A4 (deitada)</option><option value="MH">M Horizontal — 4 por folha A4 (deitada)</option></select></div>
+              <div class="campo"><label>Layout da placa</label><select id="layout" onchange="atualizarPreview(true)">
+                <optgroup label="Padrão">
+                  <option value="mao">Modelo à mão — placa pintada com caneta</option>
+                  <option value="padrao" selected>Padrão — amarelo, chamada preta, resto vermelho</option>
+                </optgroup>
+                <optgroup label="Layouts atuais do Cartazeamento 2.0">
+                  <option value="foto">Oferta Amarela — referência</option>
+                  <option value="amarelo_total">Amarelo Total</option>
+                  <option value="vermelho">Vermelho Comercial</option>
+                  <option value="azul">Azul + Amarelo</option>
+                  <option value="preto">Preto + Amarelo</option>
+                </optgroup>
+                <optgroup label="Cinco layouts originais">
+                  <option value="classico">Varejo Clássico</option>
+                  <option value="oferta">Super Oferta</option>
+                  <option value="moderno">Moderno</option>
+                  <option value="premium">Premium</option>
+                  <option value="impacto">Impacto</option>
+                </optgroup>
+              </select></div>
+            </div>
+            <div id="infoTamanho" class="info-tamanho"></div>
+            <div class="produtos-cab"><div class="produtos-tit">PRODUTOS</div><div id="contadorProdutos" class="contador">1 / 1</div></div>
+            <div id="produtosContainer"></div>
+            <div class="acoes-form"><button id="btnAdicionar" class="btn-add" onclick="adicionarProduto()">+ Adicionar produto</button><button class="btn-gerar" onclick="gerarPdf()">🎨 Gerar e revisar</button></div>
+          </div>
+        </section>
 
-  <div class="cabecalho">
+        <section class="painel preview-painel">
+          <div class="painel-cab"><h2>PREVIEW AO VIVO</h2><span id="previewDescricao">A4 · retrato</span></div>
+          <div class="preview-area"><div class="preview-meta"><strong id="previewTitulo">Pré-visualização</strong><span id="previewStatus">Atualizando…</span></div><div class="preview-stage" id="previewStage"><div class="preview-loading">Preparando a prévia…</div></div><div class="preview-rodape">A prévia acompanha os dados digitados. O ajuste fino continua disponível no editor.</div></div>
+        </section>
+      </div>
+    </section>
 
-  <img
-    src="{{ url_for('static', filename='img/logo.png') }}"
-    alt="River Tech"
-    class="logo-river"
-  >
+    <section id="secaoCodigo" class="secao-alternativa">
+      <div class="topbar"><div class="titulo"><h1>Gerar por código</h1><p>Busque o produto pelo código ou pela câmera, confira o preço e adicione à fila de placas.</p></div></div>
+      <div class="cd-grid">
+        <section class="painel">
+          <div class="painel-cab"><h2>PRODUTO</h2><span>Passo 1</span></div>
+          <div class="painel-corpo">
+            <div class="campo" id="cdBlocoEmpresa">
+              <label>Empresa / ERP</label>
+              <select id="cdEmpresa"></select>
+            </div>
+            <div class="cd-abas">
+              <button type="button" id="cdAbaDigitar" class="ativo" onclick="CD.aba('digitar')">⌨️ Digitar código</button>
+              <button type="button" id="cdAbaCamera" onclick="CD.aba('camera')">📷 Ler com a câmera</button>
+            </div>
 
-  <h2>River Cartazeamento</h2>
+            <div id="cdPainelDigitar">
+              <div class="cd-busca">
+                <input id="cdCodigo" type="text" inputmode="numeric" autocomplete="off" placeholder="Código ou código de barras" onkeydown="if(event.key==='Enter')CD.buscar()">
+                <button type="button" class="btn-gerar" onclick="CD.buscar()">Buscar</button>
+              </div>
+            </div>
 
-  <p class="subtitulo">
-    Crie suas placas promocionais de forma rápida e profissional
-  </p>
+            <div id="cdPainelCamera" style="display:none">
+              <div class="cd-camera">
+                <video id="cdVideo" playsinline muted style="display:none"></video>
+                <div id="cdLeitorFallback"></div>
+                <div id="cdCameraVazia" class="cd-camera-vazia">A câmera está desligada.</div>
+              </div>
+              <div class="cd-busca">
+                <button type="button" id="cdBtnCamera" class="btn-gerar" onclick="CD.alternarCamera()">Ligar câmera</button>
+              </div>
+              <p class="cd-dica">Aponte para o código de barras da etiqueta. No celular, esta página precisa estar em HTTPS para a câmera funcionar.</p>
+            </div>
 
+            <div id="cdMensagem" class="cd-msg" style="display:none"></div>
+
+            <div id="cdFormProduto" style="display:none">
+              <div class="cd-sep">Confira e edite se precisar</div>
+              <div class="campo"><label>Código</label><input id="cdFCodigo" type="text" readonly></div>
+              <div class="campo"><label>Nome do produto</label><input id="cdFNome" type="text" maxlength="80"></div>
+              <div class="campo"><label>Observação <span style="color:#9aa5b1;font-weight:400">(opcional)</span></label><input id="cdFObs" type="text" maxlength="80" placeholder="Ex: 5kg, 2 Litros, Fardo c/ 12"></div>
+              <div class="linha">
+                <div class="campo"><label>Chamada promocional</label><select id="cdFChamada"></select></div>
+                <div class="campo"><label>Unidade</label><select id="cdFUnidade"></select></div>
+              </div>
+              <div class="linha">
+                <div class="campo"><label>Preço anterior</label><input id="cdFDe" type="text" inputmode="decimal" placeholder="Ex: 49,90"></div>
+                <div class="campo"><label>Preço promocional</label><input id="cdFPor" type="text" inputmode="decimal" placeholder="Ex: 29,90"></div>
+              </div>
+              <div class="campo"><label>Tamanho da placa</label><select id="cdFTamanho"></select></div>
+              <div class="acoes-form">
+                <button type="button" class="btn-add" onclick="CD.limparForm()">Cancelar</button>
+                <button type="button" id="cdBtnAdicionar" class="btn-gerar" onclick="CD.adicionar()">+ Adicionar à fila</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="painel">
+          <div class="painel-cab"><h2>FILA DE PLACAS</h2><span id="cdContadorFila">0 itens</span></div>
+          <div class="painel-corpo">
+            <div class="linha">
+              <div class="campo"><label>Loja</label><input id="cdLoja" type="text" maxlength="60" placeholder="Ex: Loja Centro"></div>
+              <div class="campo"><label>Quem está solicitando</label><input id="cdSolicitante" type="text" maxlength="60" placeholder="Seu nome"></div>
+            </div>
+            <div class="campo"><label>Layout das placas</label><select id="cdLayout"></select></div>
+            <div id="cdFila" class="cd-fila"></div>
+            <div id="cdMensagemEnvio" class="cd-msg" style="display:none"></div>
+            <button type="button" id="cdBtnEnviar" class="btn-gerar cd-enviar" onclick="CD.enviar()">📤 Enviar para a loja</button>
+            <p class="cd-dica">A fila fica salva neste aparelho até você enviar.</p>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="secaoSolicitacao" class="secao-alternativa">
+      <div class="topbar"><div class="titulo"><h1>Solicitação da loja</h1><p>Placas pedidas pelos colaboradores. Clique em imprimir para abrir no Cartazeamento, editar se precisar e gerar o PDF.</p></div></div>
+      <section class="painel">
+        <div class="painel-cab"><h2>SOLICITAÇÕES</h2><span id="slStatusCarga">—</span></div>
+        <div class="painel-corpo">
+          <div class="sl-filtros">
+            <div class="campo"><label>Situação</label><select id="slFiltroStatus" onchange="SL.carregar()"><option value="pendente">Pendentes</option><option value="impresso">Impressas</option><option value="cancelado">Canceladas</option><option value="todos">Todas</option></select></div>
+            <div class="campo"><label>Loja</label><input id="slFiltroLoja" type="text" placeholder="Todas (ou digite o nome exato)" onkeydown="if(event.key==='Enter')SL.carregar()"></div>
+            <button type="button" class="btn-gerar sl-atualizar" onclick="SL.carregar()">↻ Atualizar</button>
+          </div>
+          <div id="slLista" class="sl-lista"><div class="preview-loading">Abra esta aba para carregar as solicitações.</div></div>
+        </div>
+      </section>
+    </section>
+    <section id="secaoErp" class="secao-alternativa">
+      <div class="topbar"><div class="titulo"><h1>Conexões de ERP</h1><p>Cadastre o ERP de cada empresa. O Gerar por Código busca o produto e o preço no ERP da empresa escolhida.</p></div></div>
+
+      <section class="painel" id="erpPorta">
+        <div class="painel-cab"><h2>ACESSO DO ADMINISTRADOR</h2><span>Restrito</span></div>
+        <div class="painel-corpo">
+          <div class="cd-busca">
+            <input id="erpSenha" type="password" autocomplete="current-password" placeholder="Senha de administrador (ADMIN_TOKEN do .env)" onkeydown="if(event.key==='Enter')ERP.entrar()">
+            <button type="button" class="btn-gerar" onclick="ERP.entrar()">Entrar</button>
+          </div>
+          <div id="erpMsgPorta" class="cd-msg" style="display:none"></div>
+        </div>
+      </section>
+
+      <div id="erpAdmin" class="cd-grid" style="display:none">
+        <section class="painel">
+          <div class="painel-cab"><h2>EMPRESAS CADASTRADAS</h2><span id="erpContador">0</span></div>
+          <div class="painel-corpo">
+            <div id="erpLista" class="cd-fila"></div>
+            <button type="button" class="btn-add erp-btn-largo" onclick="ERP.novo()">+ Nova empresa</button>
+            <p class="cd-dica">Chaves e tokens ficam guardados só no servidor e nunca voltam para esta tela.</p>
+          </div>
+        </section>
+
+        <section class="painel">
+          <div class="painel-cab"><h2 id="erpTituloForm">NOVA CONEXÃO</h2><span>ERP</span></div>
+          <div class="painel-corpo">
+            <div class="campo"><label>Nome da empresa</label><input id="erpEmpresa" type="text" maxlength="60" placeholder="Ex: River Tech, Mercado do João"></div>
+            <div class="campo"><label>Como o ERP guarda os produtos?</label>
+              <select id="erpTipo" onchange="ERP.mudarTipo()">
+                <option value="supabase">Tabela no Supabase</option>
+                <option value="api">API (URL que devolve os dados)</option>
+              </select>
+            </div>
+
+            <div id="erpBlocoSupabase">
+              <div class="campo"><label>Endereço (URL) do Supabase do ERP <span class="erp-opc">deixe vazio se for o mesmo deste sistema</span></label><input id="erpUrlSb" type="text" placeholder="https://xxxx.supabase.co"></div>
+              <div class="campo"><label>Chave do Supabase do ERP <span id="erpChaveSalva" class="erp-opc"></span></label><input id="erpChave" type="password" autocomplete="new-password" placeholder="Só preencha se o Supabase for outro"></div>
+              <div class="campo"><label>Tabela de produtos</label><input id="erpTabela" type="text" list="erpListaTabelas" placeholder="Ex: produtos"></div>
+              <button type="button" class="btn-add erp-btn-largo" onclick="ERP.descobrir()">🔎 Listar tabelas e colunas</button>
+              <div id="erpMsgEstrutura" class="cd-msg" style="display:none"></div>
+              <datalist id="erpListaTabelas"></datalist>
+              <datalist id="erpListaColunas"></datalist>
+              <div class="linha">
+                <div class="campo"><label>Coluna do código</label><input id="erpColCodigo" type="text" list="erpListaColunas" placeholder="Ex: codigo"></div>
+                <div class="campo"><label>Coluna do código de barras</label><input id="erpColBarras" type="text" list="erpListaColunas" placeholder="Ex: codigo_barras"></div>
+              </div>
+              <div class="linha">
+                <div class="campo"><label>Coluna do nome</label><input id="erpColNome" type="text" list="erpListaColunas" placeholder="Ex: descricao"></div>
+                <div class="campo"><label>Coluna do preço</label><input id="erpColPreco" type="text" list="erpListaColunas" placeholder="Ex: preco_venda"></div>
+              </div>
+              <div class="linha">
+                <div class="campo"><label>Coluna da unidade <span class="erp-opc">opcional</span></label><input id="erpColUnidade" type="text" list="erpListaColunas" placeholder="Ex: unidade"></div>
+                <div class="campo"><label>Coluna do preço anterior <span class="erp-opc">opcional</span></label><input id="erpColPrecoDe" type="text" list="erpListaColunas" placeholder="Ex: preco_antigo"></div>
+              </div>
+            </div>
+
+            <div id="erpBlocoApi" style="display:none">
+              <div class="campo"><label>URL da API (use {codigo} no lugar do código)</label><input id="erpApiUrl" type="text" placeholder="https://meu-erp.com/api/produtos/{codigo}"></div>
+              <div class="campo"><label>Token de acesso <span id="erpTokenSalvo" class="erp-opc"></span></label><input id="erpApiToken" type="password" autocomplete="new-password" placeholder="Deixe vazio se a API for aberta"></div>
+              <div class="linha">
+                <div class="campo"><label>Nome do cabeçalho <span class="erp-opc">padrão: Authorization</span></label><input id="erpApiCabecalho" type="text" placeholder="Authorization"></div>
+                <div class="campo"><label>Prefixo do token <span class="erp-opc">padrão: Bearer</span></label><input id="erpApiPrefixo" type="text" placeholder="Bearer "></div>
+              </div>
+              <div class="linha">
+                <div class="campo"><label>Campo do nome</label><input id="erpApiNome" type="text" placeholder="nome"></div>
+                <div class="campo"><label>Campo do preço</label><input id="erpApiPreco" type="text" placeholder="preco"></div>
+              </div>
+              <div class="linha">
+                <div class="campo"><label>Campo da unidade <span class="erp-opc">opcional</span></label><input id="erpApiUnidade" type="text" placeholder="unidade"></div>
+                <div class="campo"><label>Campo do preço anterior <span class="erp-opc">opcional</span></label><input id="erpApiPrecoDe" type="text" placeholder="preco_antigo"></div>
+              </div>
+            </div>
+
+            <label class="erp-check"><input id="erpAtivo" type="checkbox" checked> Conexão ativa</label>
+
+            <div class="cd-sep">Teste antes de salvar</div>
+            <div class="cd-busca">
+              <input id="erpCodigoTeste" type="text" placeholder="Um código de produto real" onkeydown="if(event.key==='Enter')ERP.testar()">
+              <button type="button" class="btn-add" onclick="ERP.testar()">Testar</button>
+            </div>
+            <div id="erpMsgTeste" class="cd-msg" style="display:none"></div>
+
+            <div id="erpMsgSalvar" class="cd-msg" style="display:none"></div>
+            <div class="acoes-form">
+              <button type="button" class="btn-add" onclick="ERP.novo()">Limpar</button>
+              <button type="button" class="btn-gerar" onclick="ERP.salvar()">Salvar conexão</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
 </div>
 
-  <div class="configuracoes">
+<script>
+const capacidade={P:9,M:2,G:1,GG:1,XG:1,GH:1,MH:4};
+let totalProdutos=0;
+let previewTimer=null;
+let previewSeq=0;
 
-    <label>Tamanho da placa</label>
+function mostrarSecao(nome){
+  ['criar','codigo','solicitacao','erp'].forEach(s=>{document.getElementById('secao'+s.charAt(0).toUpperCase()+s.slice(1)).style.display=s===nome?(s==='criar'?'block':'block'):'none'});
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('ativo'));
+  const mapa={criar:'navCriar',codigo:'navCodigo',solicitacao:'navSolicitacao',erp:'navErp'};
+  if(mapa[nome])document.getElementById(mapa[nome]).classList.add('ativo');
+}
 
-    <select id="tamanho" onchange="mudarTamanho()">
-      <option value="P">P — até 9 por folha A4</option>
-      <option value="M">M — até 2 por folha A4</option>
-      <option value="G" selected>G — 1 placa por folha A4</option>
-      <option value="GG">GG — 2 folhas coladas (horizontal)</option>
-      <option value="XG">XG — 4 folhas coladas (vertical)</option>
-    </select>
-
-
-    <label>Layout da placa</label>
-
-    <select id="layout">
-      <option value="classico">Varejo Clássico</option>
-      <option value="oferta">Super Oferta</option>
-      <option value="moderno">Moderno</option>
-      <option value="premium">Premium</option>
-      <option value="impacto">Impacto</option>
-      <option value="atacado">Atacado</option>
-      <option value="economico">Econômico</option>
-      <option value="supermercado">Supermercado</option>
-      <option value="oferta_vermelha">Oferta Vermelha</option>
-      <option value="destaque">Destaque Azul</option>
-    </select>
-    <div id="infoTamanho" class="info-tamanho"></div>
-  </div>
-
-
-  <div class="produtos-cabecalho">
-
-  <div class="produtos-titulo">
-    PRODUTOS
-  </div>
-
-  <div id="contadorProdutos" class="contador-produtos">
-    1 / 9
-  </div>
-
-</div>
-
-<div id="produtosContainer"></div>
-
-
-  <button id="btnAdicionar" onclick="adicionarProduto()">
-    + Adicionar outro produto
-  </button>
-
-
-  <button id="btnImprimir" onclick="gerarPdf(false)">
-  🎨 Gerar e Revisar Placas
-</button>
-
-
-  <button id="btnBaixar" onclick="gerarPdf(true)">
-    baixar PDF
-  </button>
-
-
-  <script>
-const RIVER_TOKEN_KEY='riverCartazeamentoAccessToken';
-const capacidade = {
-  P: 9,
-  M: 2,
-  G: 20,
-  GG: 1,
-  XG: 1
-};
-const RIVER_VALID_KEY='riverCartazeamentoAccessValidatedAt';
-let riverAccessToken=sessionStorage.getItem(RIVER_TOKEN_KEY)||'';
-let tokenJaValidado=false;
-const authGate=document.getElementById('authGate'),authMessage=document.getElementById('authMessage');
-function authMsg(m){authMessage.textContent=m;authGate.style.display='flex'}
-function authOk(){authGate.style.display='none'}
-function avisarCentral(){if(window.parent!==window)window.parent.postMessage({type:'RIVER_CARTAZEAMENTO_READY'},'*')}
-async function validarServidor(t){const r=await fetch('/api/sessao',{headers:{Authorization:'Bearer '+t}});const j=await r.json().catch(()=>({}));if(!r.ok)throw Error(j.erro||'Sessão inválida.');return j}
-
-let resolverToken=null;
-let rejeitarToken=null;
-const tokenRecebido=new Promise((resolve,reject)=>{resolverToken=resolve;rejeitarToken=reject});
-
-window.addEventListener('message',async e=>{
-  if(e.data?.type!=='RIVER_CARTAZEAMENTO_AUTH')return;
-  if(e.source!==window.parent)return;
-  const expectedOrigin = document.referrer ? new URL(document.referrer).origin : '';
-  if(expectedOrigin && e.origin!==expectedOrigin)return;
-  const incomingToken = e.data.accessToken || e.data.token;
-  if(!incomingToken)return;
-
-  // O pai envia o token várias vezes durante o handshake. Não devemos
-  // reabrir a tela de validação a cada mensagem, pois isso causa o
-  // efeito de piscar observado na entrada do Cartazeamento.
-  const mesmoToken = incomingToken === riverAccessToken;
-  const validadoEm = Number(sessionStorage.getItem(RIVER_VALID_KEY)||0);
-  const validacaoRecente = validadoEm && (Date.now()-validadoEm) < 30000;
-  if(mesmoToken && (tokenJaValidado || validacaoRecente)){
-    tokenJaValidado=true;
-    authOk();
-    if(resolverToken){resolverToken(riverAccessToken);resolverToken=null;rejeitarToken=null;}
-    return;
+function produtoTemplate(numero){
+  const d=document.createElement('div');d.className='produto';d.innerHTML=`
+    <div class="produto-head"><strong>Produto ${numero}</strong><span class="produto-num">#${numero}</span></div>
+    <div class="campo"><label>Nome do produto</label><input class="produtoNome" type="text" placeholder="Ex: Bisteca de Frango Kg" oninput="agendarPreview()"></div>
+    <div class="campo"><label>Observação <span style="color:#9aa5b1;font-weight:400">(opcional)</span></label><input class="produtoObs" type="text" placeholder="Ex: 5kg, 2 Litros, Fardo c/ 12" oninput="agendarPreview()"></div>
+    <div class="linha">
+      <div class="campo"><label>Chamada promocional</label><select class="produtoChamada" onchange="agendarPreview()"><option>OFERTA</option><option>SUPER OFERTA</option><option>PROMOÇÃO</option><option>IMPERDÍVEL</option><option>PREÇO ESPECIAL</option><option>OFERTA DO DIA</option></select></div>
+      <div class="campo"><label>Unidade</label><select class="produtoUnidade" onchange="agendarPreview()"><option>UN</option><option>KG</option><option>500G</option><option>1KG</option><option>L</option><option>1L</option><option>ML</option><option>PCT</option><option>CX</option><option>FD</option><option>PAR</option><option>DZ</option></select></div>
+    </div>
+    <div class="linha">
+      <div class="campo"><label>Preço anterior</label><input class="produtoDe" type="text" inputmode="decimal" placeholder="Ex: 49,90" oninput="agendarPreview()"></div>
+      <div class="campo"><label>Preço promocional</label><input class="produtoPor" type="text" inputmode="decimal" placeholder="Ex: 29,90" oninput="agendarPreview()"></div>
+    </div>`;return d;
+}
+function atualizarContador(){const max=capacidade[document.getElementById('tamanho').value];document.getElementById('contadorProdutos').textContent=`${totalProdutos} / ${max}`;document.getElementById('btnAdicionar').style.display=totalProdutos>=max?'none':'block'}
+function atualizarInfo(){const t=document.getElementById('tamanho').value;const m={P:'<strong>P</strong> — até 9 placas em uma folha A4.',M:'<strong>M</strong> — até 2 placas em uma folha A4.',G:'<strong>G</strong> — 1 placa ocupa uma folha A4 inteira.',GG:'<strong>GG</strong> — 1 placa formada por 2 folhas A4.',XG:'<strong>XG</strong> — 1 placa formada por 4 folhas A4.',GH:'<strong>G Horizontal</strong> — 1 placa ocupa uma folha A4 inteira, deitada (paisagem).',MH:'<strong>M Horizontal</strong> — até 4 placas em uma folha A4 deitada (paisagem), divididas em 2 x 2.'};document.getElementById('infoTamanho').innerHTML=m[t];document.getElementById('previewDescricao').textContent=t==='G'?'A4 · retrato':t==='M'?'A4 · 2 placas':t==='P'?'A4 · 9 placas':t==='GG'?'2 A4 · placa grande':t==='GH'?'A4 · paisagem':t==='MH'?'A4 · paisagem · 4 placas':'4 A4 · placa grande'}
+function adicionarProduto(){const t=document.getElementById('tamanho').value,max=capacidade[t];if(totalProdutos>=max)return;totalProdutos++;document.getElementById('produtosContainer').appendChild(produtoTemplate(totalProdutos));atualizarContador();agendarPreview()}
+function mudarTamanho(){document.getElementById('produtosContainer').innerHTML='';totalProdutos=0;adicionarProduto();atualizarInfo()}
+function coletarDados(){const produtos=[...document.querySelectorAll('.produto')].map(b=>({nome:b.querySelector('.produtoNome').value.trim(),observacao:b.querySelector('.produtoObs').value.trim(),chamada:b.querySelector('.produtoChamada').value.trim(),unidade:b.querySelector('.produtoUnidade').value.trim(),de:b.querySelector('.produtoDe').value.trim(),por:b.querySelector('.produtoPor').value.trim()})).filter(p=>p.nome);return{produtos,tamanho:document.getElementById('tamanho').value,layout:document.getElementById('layout').value}}
+async function atualizarPreview(imediato=false){if(previewTimer){clearTimeout(previewTimer);previewTimer=null}if(!imediato){previewTimer=setTimeout(()=>atualizarPreview(true),320);return}const dados=coletarDados();if(!dados.produtos.length){document.getElementById('previewStage').innerHTML='<div class="preview-loading">Digite o nome de um produto para visualizar a placa.</div>';return}const seq=++previewSeq;document.getElementById('previewStatus').textContent='Atualizando…';try{const r=await fetch('/gerar-preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...dados,edicao:null})});if(!r.ok)throw Error();const blob=await r.blob();if(seq!==previewSeq)return;const url=URL.createObjectURL(blob);const old=document.getElementById('previewStage').querySelector('img');if(old&&old.src)URL.revokeObjectURL(old.src);document.getElementById('previewStage').innerHTML='';const img=document.createElement('img');img.src=url;img.alt='Prévia da placa';document.getElementById('previewStage').appendChild(img);document.getElementById('previewStatus').textContent='Atualizado';}catch(e){if(seq!==previewSeq)return;document.getElementById('previewStatus').textContent='Erro na prévia';document.getElementById('previewStage').innerHTML='<div class="preview-loading">Não foi possível gerar a prévia agora.</div>'}}
+function agendarPreview(){atualizarPreview(false)}
+function gerarPdf(){const dados=coletarDados();if(!dados.produtos.length){alert('Preencha ao menos um produto.');return}sessionStorage.setItem('riverCartazeamentoDados',JSON.stringify(dados));sessionStorage.removeItem('riverCartazeamentoEdicao');window.location.href='/editor'}
+function voltarAoMenu(){if(document.referrer&&document.referrer!==window.location.href){window.history.back()}else{window.history.back()}}
+function restaurarFormulario(){
+  let salvo=null;
+  try{salvo=JSON.parse(sessionStorage.getItem('riverCartazeamentoDados')||'null')}catch(e){}
+  if(!salvo||!Array.isArray(salvo.produtos)||!salvo.produtos.length){
+    adicionarProduto();atualizarInfo();atualizarPreview(true);return;
   }
-
-  try{
-    authMsg('Validando seu acesso...');
-    riverAccessToken=incomingToken;
-    sessionStorage.setItem(RIVER_TOKEN_KEY,riverAccessToken);
-    await validarServidor(riverAccessToken);
-    tokenJaValidado=true;
-    sessionStorage.setItem(RIVER_VALID_KEY,String(Date.now()));
-    authOk();
-    if(resolverToken){resolverToken(riverAccessToken);resolverToken=null;rejeitarToken=null;}
-  }catch(err){
-    sessionStorage.removeItem(RIVER_TOKEN_KEY);
-    riverAccessToken='';
-    authMsg(err.message||'Não foi possível validar seu acesso.');
-    if(rejeitarToken){rejeitarToken(err);resolverToken=null;rejeitarToken=null;}
+  if(salvo.tamanho&&capacidade[salvo.tamanho]){
+    document.getElementById('tamanho').value=salvo.tamanho;
   }
-});
-
-async function aguardarTokenDaCentral(timeoutMs=15000){
-  if(riverAccessToken)return riverAccessToken;
-  authMsg('Conectando à Central River Tech...');
-  avisarCentral();
-  return await Promise.race([
-    tokenRecebido,
-    new Promise((_,reject)=>setTimeout(()=>reject(Error('Não foi possível receber a autenticação da Central. Abra o Cartazeamento pela Central River Tech e tente novamente.')),timeoutMs))
-  ]);
-}
-
-async function iniciarAuth(){
-  try{
-    if(!riverAccessToken){
-      avisarCentral();
-      riverAccessToken=await aguardarTokenDaCentral();
-    }
-    const validadoEm=Number(sessionStorage.getItem(RIVER_VALID_KEY)||0);
-    const recente=validadoEm && (Date.now()-validadoEm)<30000;
-    if(!recente){
-      authMsg('Validando seu acesso...');
-      await validarServidor(riverAccessToken);
-      sessionStorage.setItem(RIVER_VALID_KEY,String(Date.now()));
-    }
-    authOk();
-    return true;
-  }catch(e){
-    sessionStorage.removeItem(RIVER_TOKEN_KEY);
-    sessionStorage.removeItem(RIVER_VALID_KEY);
-    riverAccessToken='';
-    authMsg(e.message||'Sessão expirada. Volte para a Central e entre novamente.');
-    return false;
+  if(salvo.layout){
+    const op=document.querySelector(`#layout option[value="${salvo.layout}"]`);
+    if(op)document.getElementById('layout').value=salvo.layout;
   }
-}
-
-function atualizarInfoTamanho() {
-
-  const tamanho =
-    document.getElementById('tamanho').value;
-
-  const info =
-    document.getElementById('infoTamanho');
-
-  const mensagens = {
-
-    P:
-      '<strong>P</strong> — até 9 placas em uma folha A4.',
-
-    M:
-      '<strong>M</strong> — até 2 placas em uma folha A4.',
-
-    G:
-      '<strong>G</strong> — 1 placa por folha A4; você pode adicionar vários produtos e cada um será gerado em sua própria página.',
-
-    GG:
-      '<strong>GG</strong> — 1 placa formada por 2 folhas A4.',
-
-    XG:
-      '<strong>XG</strong> — 1 placa formada por 4 folhas A4.'
-
-  };
-
-  info.innerHTML =
-    mensagens[tamanho] || '';
-
-}
-
-    function criarBlocoProduto(numero) {
-
-  const div = document.createElement('div');
-
-  div.className = 'produto-bloco';
-
-  div.innerHTML = `
-
-  <h4>Produto ${numero}</h4>
-
-  <div class="grupo-campos">
-
-    <div class="titulo-grupo">
-      INFORMAÇÕES DO PRODUTO
-    </div>
-
-    <label>Nome do produto</label>
-
-    <input
-      type="text"
-      class="produto"
-      placeholder="Ex: Arroz Tipo 1"
-    >
-
-    <label>Observação <span>(opcional)</span></label>
-
-    <input
-      type="text"
-      class="observacao"
-      placeholder="Ex: 5kg, 2 Litros, Fardo c/ 12"
-    >
-
-  </div>
-
-
-  <div class="grupo-campos">
-
-    <div class="titulo-grupo">
-      OFERTA
-    </div>
-
-    <div class="linha-campos">
-
-      <div class="campo">
-
-        <label>Chamada promocional</label>
-
-        <select class="chamada">
-
-          <option value="OFERTA">OFERTA</option>
-
-          <option value="SUPER OFERTA">
-            SUPER OFERTA
-          </option>
-
-          <option value="PROMOÇÃO">
-            PROMOÇÃO
-          </option>
-
-          <option value="IMPERDÍVEL">
-            IMPERDÍVEL
-          </option>
-
-          <option value="PREÇO ESPECIAL">
-            PREÇO ESPECIAL
-          </option>
-
-          <option value="OFERTA DO DIA">
-            OFERTA DO DIA
-          </option>
-
-        </select>
-
-      </div>
-
-
-      <div class="campo">
-
-        <label>Unidade de venda</label>
-
-        <select class="unidade">
-
-          <option value="UN">UN</option>
-
-          <option value="KG">KG</option>
-
-          <option value="500G">500G</option>
-
-          <option value="1KG">1KG</option>
-
-          <option value="L">L</option>
-
-          <option value="1L">1L</option>
-
-          <option value="ML">ML</option>
-
-          <option value="PCT">PCT</option>
-
-          <option value="CX">CX</option>
-
-          <option value="FD">FD</option>
-
-          <option value="PAR">PAR</option>
-
-          <option value="DZ">DZ</option>
-
-        </select>
-
-      </div>
-
-    </div>
-
-  </div>
-
-
-  <div class="grupo-campos grupo-precos">
-
-    <div class="titulo-grupo">
-      PREÇOS
-    </div>
-
-    <div class="linha-campos">
-
-      <div class="campo">
-
-        <label>Preço anterior</label>
-
-        <input
-          type="text"
-          class="de"
-          placeholder="Ex: 49,90"
-          inputmode="decimal"
-        >
-
-      </div>
-
-
-      <div class="campo">
-
-        <label>Preço promocional</label>
-
-        <input
-          type="text"
-          class="oferta"
-          placeholder="Ex: 29,90"
-          inputmode="decimal"
-        >
-
-      </div>
-
-    </div>
-
-  </div>
-
-`;
-
-  return div;
-}
-
-    function adicionarProduto() {
-
-      const tamanho =
-        document.getElementById('tamanho').value;
-
-      const max = capacidade[tamanho];
-
-      if (totalProdutos >= max) {
-        return;
-      }
-
-      totalProdutos++;
-
-      document
-        .getElementById('produtosContainer')
-        .appendChild(
-          criarBlocoProduto(totalProdutos)
-        );
-
-      atualizarBotaoAdicionar();
-      atualizarContadorProdutos();
-    }
-
-
-    function atualizarBotaoAdicionar() {
-
-      const tamanho =
-        document.getElementById('tamanho').value;
-
-      const max = capacidade[tamanho];
-
-      document.getElementById('btnAdicionar').style.display =
-        totalProdutos >= max
-          ? 'none'
-          : 'block';
-    }
-
-
-    function mudarTamanho() {
-
-      document.getElementById(
-        'produtosContainer'
-      ).innerHTML = '';
-
-      totalProdutos = 0;
-
-      adicionarProduto();
-
-      atualizarInfoTamanho();
-    }
-
-
-   async function gerarPdf(baixar) {
-  if(!riverAccessToken){alert('Abra o Cartazeamento pela Central River Tech.');return;}
-
-  const blocos =
-    document.querySelectorAll('.produto-bloco');
-
-  const produtos = [];
-
-  blocos.forEach(bloco => {
-
-    const nome =
-      bloco.querySelector('.produto')
-        .value
-        .trim();
-
-    if (nome) {
-
-      produtos.push({
-
-        // ==================================================
-        // PRODUTO
-        // ==================================================
-
-        nome: nome,
-
-        // ==================================================
-        // OBSERVAÇÃO
-        // ==================================================
-
-        observacao:
-          bloco.querySelector('.observacao')
-            .value
-            .trim(),
-
-        // ==================================================
-        // PREÇO ANTERIOR
-        // ==================================================
-
-        de:
-          bloco.querySelector('.de')
-            .value
-            .trim(),
-
-        // ==================================================
-        // PREÇO PROMOCIONAL
-        // ==================================================
-
-        por:
-          bloco.querySelector('.oferta')
-            .value
-            .trim(),
-
-        // ==================================================
-        // UNIDADE
-        // ==================================================
-
-        unidade:
-          bloco.querySelector('.unidade')
-            .value
-            .trim(),
-
-        // ==================================================
-        // CHAMADA PROMOCIONAL
-        // ==================================================
-
-        chamada:
-          bloco.querySelector('.chamada')
-            .value
-            .trim()
-
-      });
-
-    }
-
+  mudarTamanho();
+  const lista=salvo.produtos.slice(0,capacidade[document.getElementById('tamanho').value]);
+  lista.forEach((p,i)=>{
+    if(i>0)adicionarProduto();
+    const bloco=document.querySelectorAll('.produto')[i];
+    if(!bloco)return;
+    bloco.querySelector('.produtoNome').value=p.nome||'';
+    bloco.querySelector('.produtoObs').value=p.observacao||'';
+    bloco.querySelector('.produtoChamada').value=p.chamada||'OFERTA';
+    bloco.querySelector('.produtoUnidade').value=p.unidade||'UN';
+    bloco.querySelector('.produtoDe').value=p.de||'';
+    bloco.querySelector('.produtoPor').value=p.por||'';
   });
-
-
-  if (produtos.length === 0) {
-
-    alert(
-      'Preencha ao menos um produto.'
-    );
-
-    return;
-  }
-
-
-  const dados = {
-
-    produtos: produtos,
-
-    tamanho:
-      document.getElementById('tamanho').value,
-
-    layout:
-      document.getElementById('layout').value
-
-  };
-
-
-  /*
-   * ========================================================
-   * SALVAR DADOS TEMPORARIAMENTE
-   * ========================================================
-   */
-
-  sessionStorage.setItem(
-    'riverCartazeamentoDados',
-    JSON.stringify(dados)
-  );
-
-
-  /*
-   * ========================================================
-   * IR PARA O EDITOR
-   * ========================================================
-   */
-
-  window.location.href = '/editor';
-
+  atualizarContador();atualizarInfo();atualizarPreview(true);
 }
-
-// inicia a página somente depois da autenticação da Central
-(async()=>{if(await iniciarAuth()){adicionarProduto();atualizarInfoTamanho();atualizarContadorProdutos();}})();
-
+restaurarFormulario();
 </script>
-
-<div class="rodape">
-  River Cartazeamento
-</div>
-
+<script src="{{ url_for('static', filename='js/modulo_codigo.js') }}"></script>
+<script src="{{ url_for('static', filename='js/modulo_erp.js') }}"></script>
 </body>
 </html>

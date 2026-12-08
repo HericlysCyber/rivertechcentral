@@ -1,0 +1,30 @@
+RIVER TECH CENTRAL — V25.4 | TESTE REAL DE API EXTERNA
+
+BASE
+- Continuação da V25.3, mantendo a estrutura e o simulador já existentes.
+- Não altera dashboard-erp, dashboard_integracoes_erp, dashboard_fontes, dashboard_config nem o vínculo ERP da Danila.
+
+NOVIDADE
+- Ação administrativa test_dummyjson na Edge Function dashboard-api.
+- Botão “Testar conexão com DummyJSON” na tela Admin > Integrações e fontes de dados.
+- O teste usa somente GET para https://dummyjson.com/test, /products?limit=10 e /carts?limit=10.
+- O servidor valida sessão, perfil Administrador Geral, cliente selecionado e situação ativa.
+- Exibe o total de registros informado pela API, amostras recebidas e tempo de resposta.
+- Não grava configuração, credenciais ou dados; não ativa uma fonte; não altera o vínculo ERP.
+
+INSTALAÇÃO
+1. Faça uma cópia local da versão atual da Central.
+2. Atualize admin.html e admin-integrations.js pelos arquivos desta versão.
+3. Publique/atualize a Edge Function supabase/functions/dashboard-api no mesmo projeto Supabase da Central.
+4. Não é necessária nova migração SQL para executar o teste desta etapa. A migração V25.3 permanece no pacote para a futura configuração segura, mas não é chamada pelo teste.
+5. Entre como Administrador Geral, abra Admin > Integrações e fontes de dados, selecione Danila Tavares e clique em “Testar conexão com DummyJSON”.
+
+RESULTADO ESPERADO
+- Conectividade, produtos e carrinhos com status OK.
+- A API informa atualmente 194 produtos e 50 carrinhos no total; o teste recebe até 10 de cada recurso. Os totais podem mudar.
+
+LIMITES
+- DummyJSON fornece dados fictícios. Valores não são reais nem devem ser formatados como R$.
+- Carrinhos não trazem data de venda; esta etapa valida conectividade, resposta JSON e leitura de catálogo/carrinhos, não análise histórica por período.
+- A ação read continua bloqueada (HTTP 501) até a etapa de mapeamento e ativação segura.
+- Não cole tokens ou credenciais em HTML/JavaScript.

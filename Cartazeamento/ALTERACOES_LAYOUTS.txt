@@ -1,0 +1,38 @@
+CARTAZEAMENTO 2.0 — AJUSTES E PRESERVAÇÃO DOS 10 LAYOUTS
+
+Layouts preservados:
+- Oferta Amarela — referência
+- Amarelo Total
+- Vermelho Comercial
+- Azul + Amarelo
+- Preto + Amarelo
+- Varejo Clássico
+- Super Oferta
+- Moderno
+- Premium
+- Impacto
+
+Arquivos atualizados:
+- app.py: inicialização Supabase mais segura; prévia completa GG/XG; endpoint de prévias
+  por página para a revisão; guias tracejadas de montagem em GG/XG.
+- templates/index.html: restaura dados ao voltar para editar.
+- templates/editor.html: revisão sem edição direta, prévia fiel ao PDF e botões separados
+  para imprimir e baixar.
+- requirements.txt, .env.example e LEIA-ME.txt adicionados.
+
+O arquivo .env e a pasta venv não são incluídos no pacote. Preserve o seu .env real.
+
+VERSAO 2.2
+- Conexões de ERP por empresa: nova tela para cadastrar o ERP de cada cliente
+  (tabela no Supabase ou API), com teste antes de salvar e botão para listar
+  tabelas/colunas. O Gerar por Código agora escolhe a empresa.
+- As solicitações passam a guardar o nome da empresa.
+
+VERSAO 2.3
+- Novo layout "Modelo à mão" (mao), no início do grupo "Padrão": imita a placa
+  pintada à mão com caneta (fundo amarelo com explosão e raios laranja,
+  OFERTA numa moldura preta, nome em letra inclinada com a unidade no meio de
+  uma linha, preço vermelho "gordinho" com brilho branco e barra embaixo).
+- Funciona em todos os tamanhos (P, M, G, GG, XG, G Horizontal, M Horizontal).
+- Os demais layouts não foram alterados: o resultado deles foi comparado
+  pixel a pixel com a versão anterior e é idêntico.

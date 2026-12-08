@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Minha Conta Financeira — River Tech</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="financeiro.css"><link rel="stylesheet" href="river-theme.css"></head>
+<body class="finance-page">
+<header><a class="brand" href="index.html"><img src="img/logo.png" alt="River Tech" class="central-logo"><span><b>RIVER TECH</b><small>CENTRAL DE SISTEMAS</small></span></a><div class="top-actions"><span id="financeName" class="badge">Minha conta</span><a href="index.html" class="secondary finance-back">Voltar à Central</a><button id="financeOut" class="secondary">Sair</button></div></header>
+<main class="finance-shell"><section class="finance-hero"><span class="eyebrow">ÁREA DO CLIENTE</span><h1>Minha conta financeira</h1><p>Consulte seu plano, valores contratados, boletos e histórico de pagamentos.</p></section>
+<div id="financeAlert" class="finance-alert" hidden></div>
+<section id="financeSummary" class="finance-summary"><div class="loading-state">Carregando seus dados...</div></section>
+<section class="finance-section"><div class="finance-section-head"><div><h2>Minhas cobranças</h2><p>Acesse o boleto e acompanhe o status de cada mensalidade.</p></div><button id="financeRefresh" class="secondary">Atualizar</button></div><div id="financeInvoices" class="finance-card"><div class="loading-state">Carregando...</div></div></section>
+<section class="finance-section"><div class="finance-section-head"><div><h2>Histórico de pagamentos</h2><p>Pagamentos identificados e baixas registradas pela River Tech.</p></div></div><div id="financePayments" class="finance-card"><div class="loading-state">Carregando...</div></div></section>
+<div class="finance-help">Precisa de ajuda com uma cobrança? Entre em contato com o atendimento River Tech e informe a referência da mensalidade.</div></main>
+<footer class="central-footer">© 2026 River Tech — Todos os direitos reservados.</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="supabase.js"></script><script src="financeiro.js"></script>
+</body></html>

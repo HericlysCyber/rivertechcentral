@@ -3,358 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>River Cartazeamento - Revisão</title>
+<title>River Cartazeamento — Revisar placas</title>
 <style>
 *{box-sizing:border-box}
-:root{--azul:#0066cc;--azul-escuro:#003f7f;--texto:#1d2733;--suave:#6b7785;--borda:#dfe5ec}
-body{margin:0;padding:24px 16px 40px;background:linear-gradient(180deg,#eef4fa 0%,#f7f9fc 45%,#f3f6fa 100%);font-family:Arial,Helvetica,sans-serif;color:var(--texto)}
-.pagina{width:100%;max-width:1150px;margin:auto}
-.cabecalho{text-align:center;margin-bottom:20px}
-.logo{width:70px;display:block;margin:0 auto 8px}
-h1{margin:0;color:var(--azul-escuro);font-size:27px}
-.subtitulo{margin:7px 0 0;color:var(--suave);font-size:13px}
-.revisao-painel{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:20px}
-.preview-container{min-height:650px;padding:24px;display:flex;align-items:center;justify-content:center;background:#e9eef4;border:1px solid var(--borda);border-radius:16px;box-shadow:0 8px 25px rgba(31,52,73,.07)}
-#previewPlaca{width:100%;min-height:600px;display:flex;align-items:center;justify-content:center;position:relative}
-#imagemPlaca{display:block;max-width:100%;max-height:760px;width:auto;height:auto;object-fit:contain;background:#fff;border:1px solid #d8dee6;box-shadow:0 12px 30px rgba(31,52,73,.15)}
-.carregando{width:100%;min-height:560px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--suave);font-size:14px;border:1px solid var(--borda);border-radius:8px}
-.painel-controles{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:20px;box-shadow:0 8px 25px rgba(31,52,73,.07);height:max-content}
-.titulo-painel{margin-bottom:18px;color:var(--azul-escuro);font-size:12px;font-weight:800;letter-spacing:1px}
-.informacao{padding:12px;margin-bottom:10px;border-radius:9px;background:#f5f9fd;border:1px solid #e2ebf3}
-.informacao span{display:block;margin-bottom:4px;color:#8995a3;font-size:10px;font-weight:700;text-transform:uppercase}
-.informacao strong{color:#344454;font-size:14px}
-.status-ok{padding:12px;margin:16px 0;border-radius:10px;background:#eef9f3;border:1px solid #ccebd9;color:#24744a;font-size:12px;line-height:1.5}
-.dica{margin-top:15px;padding:12px;border-radius:9px;background:#fafafa;border:1px solid #e5e7eb;color:#687585;font-size:11px;line-height:1.5}
-.acoes{margin-top:24px;display:flex;flex-direction:column;gap:10px}
-button{width:100%;padding:13px 16px;border-radius:10px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
-#btnVoltar{border:1px solid #d4dce5;background:white;color:#526170}
-#btnImprimir{border:none;background:#16a36a;color:white}
-#btnFinalizar{border:none;background:linear-gradient(135deg,#0066cc,#0055aa);color:white;box-shadow:0 6px 14px rgba(0,102,204,.22)}
-@media(max-width:800px){
-  .revisao-painel{grid-template-columns:1fr}
-  .preview-container{min-height:500px}
-  #previewPlaca{min-height:440px}
-  #imagemPlaca{max-height:600px}
-}
-@media(max-width:500px){
-  body{padding:18px 10px 30px}
-  .preview-container{padding:15px;min-height:430px}
-  #previewPlaca{min-height:380px}
-  #imagemPlaca{max-width:100%;max-height:500px}
-  h1{font-size:23px}
-}
+:root{--azul:#1264d8;--azul-escuro:#003f7f;--texto:#1d2733;--suave:#687789;--borda:#dfe5ec}
+body{margin:0;background:#f2f5f9;font-family:Arial,Helvetica,sans-serif;color:var(--texto)}
+.topo{background:#fff;border-bottom:1px solid var(--borda);padding:18px 24px;position:sticky;top:0;z-index:5}
+.topo-inner{max-width:1250px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:18px}
+h1{font-size:22px;margin:0;color:var(--azul-escuro)}.sub{font-size:13px;color:var(--suave);margin:5px 0 0}
+.pagina{max-width:1250px;margin:24px auto;padding:0 18px 35px;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:22px;align-items:start}
+.painel{background:#fff;border:1px solid var(--borda);border-radius:14px;box-shadow:0 8px 24px #1f34490c;padding:20px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.cab h2{font-size:15px;margin:0}.tag{font-size:12px;background:#eaf4ff;color:#145ab4;padding:7px 10px;border-radius:20px;font-weight:bold}
+.paginas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.pagina-pdf{margin:0;padding:12px;border:1px solid var(--borda);border-radius:10px;background:#f8fafc;min-width:0}
+.pagina-pdf img{display:block;width:100%;height:auto;object-fit:contain;background:white;border:1px solid #e0e5eb;box-shadow:0 3px 10px #14253812}
+.pagina-pdf figcaption{font-size:12px;color:var(--suave);text-align:center;margin-top:9px}
+.aviso{padding:12px;border-radius:9px;background:#f5f9fd;color:#536274;font-size:13px;line-height:1.5}
+.info{margin:0 0 15px;padding-bottom:13px;border-bottom:1px solid #edf0f4}.info span{display:block;color:#8995a3;text-transform:uppercase;font-size:10px;font-weight:bold;letter-spacing:.5px;margin-bottom:5px}.info strong{font-size:14px;overflow-wrap:anywhere}
+.acoes{display:grid;gap:10px;margin-top:20px}
+button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:12px 14px;font-weight:700}
+.btn-azul{background:var(--azul);color:white}.btn-verde{background:#16824a;color:white}.btn-claro{background:#fff;border:1px solid #cfd8e3;color:#344454}
+button:disabled{opacity:.6;cursor:wait}
+.carregando{text-align:center;padding:45px 15px;color:var(--suave)}
+@media(max-width:850px){.pagina{grid-template-columns:1fr}.topo-inner{align-items:flex-start;flex-direction:column}.acoes{grid-template-columns:1fr}.paginas{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}}
+@media print{.topo,.painel-lateral{display:none!important}.pagina{display:block;margin:0;padding:0}.painel{box-shadow:none;border:0;padding:0}.paginas{display:block}.pagina-pdf{page-break-after:always;border:0;padding:0;background:white}.pagina-pdf img{width:100%;max-height:96vh;object-fit:contain;border:0;box-shadow:none}.pagina-pdf figcaption{display:none}}
 </style>
 </head>
 <body>
-<div class="pagina">
-  <div class="cabecalho">
-    <img src="{{ url_for('static', filename='img/logo.png') }}" class="logo" alt="River Tech">
-    <h1>Revisar placa</h1>
-    <p class="subtitulo">Visualização da placa antes de baixar ou imprimir</p>
+<header class="topo"><div class="topo-inner"><div><h1>Revisar placas</h1><p class="sub">Confira o resultado final antes de imprimir ou baixar o PDF.</p></div><span class="tag">River Cartazeamento 2.0</span></div></header>
+<main class="pagina">
+<section class="painel">
+  <div class="cab"><h2>Prévia fiel às páginas do PDF</h2><span id="status" class="tag">Preparando…</span></div>
+  <div id="paginas" class="paginas"><div class="carregando">Gerando a prévia das placas…</div></div>
+</section>
+<aside class="painel painel-lateral">
+  <div class="cab"><h2>Informações da placa</h2></div>
+  <div class="info"><span>Tamanho</span><strong id="tamanho">—</strong></div>
+  <div class="info"><span>Layout</span><strong id="layout">—</strong></div>
+  <div class="info"><span>Produtos</span><strong id="produtos">—</strong></div>
+  <p class="aviso">Esta etapa é somente para revisão. Se precisar alterar nomes, preços, tamanho ou layout, clique em <strong>Voltar e Editar</strong>. As páginas exibidas correspondem às páginas que serão impressas.</p>
+  <div class="acoes">
+    <button id="imprimir" class="btn-verde" onclick="imprimirPlacas()">🖨️ Imprimir Placas</button>
+    <button id="baixar" class="btn-azul" onclick="baixarPDF()">⬇️ Baixar PDF</button>
+    <button class="btn-claro" onclick="voltarEditar()">← Voltar e Editar</button>
   </div>
-
-  <div class="revisao-painel">
-    <div class="preview-container">
-      <div id="previewPlaca">
-        <div class="carregando">Preparando prévia da placa...</div>
-      </div>
-    </div>
-
-    <div class="painel-controles">
-      <div class="titulo-painel">INFORMAÇÕES DA PLACA</div>
-
-      <div class="informacao">
-        <span>Tamanho</span>
-        <strong id="infoTamanho">—</strong>
-      </div>
-
-      <div class="informacao">
-        <span>Modelo</span>
-        <strong id="infoLayout">—</strong>
-      </div>
-
-      <div class="informacao">
-        <span>Produtos</span>
-        <strong id="infoProdutos">—</strong>
-      </div>
-
-      <div class="status-ok">
-        <strong>✓ Revisão pronta</strong><br>
-        Esta tela é somente para visualizar. A composição exibida é gerada pelo mesmo motor utilizado no PDF final.
-      </div>
-
-      <div class="dica">
-        Nenhum elemento pode ser arrastado ou redimensionado nesta etapa. Isso mantém a posição dos elementos consistente entre a revisão, o PDF e a impressão.
-      </div>
-
-      <div class="acoes">
-        <button id="btnVoltar" type="button" onclick="voltarFormulario()">← Voltar e editar dados</button>
-        <button id="btnFinalizar" type="button" onclick="finalizarPlaca()">✓ Baixar PDF Final</button>
-        <button id="btnImprimir" type="button" onclick="imprimirPlaca()">🖨️ Abrir para impressão</button>
-      </div>
-    </div>
-  </div>
-</div>
-
+</aside>
+</main>
 <script>
-const RIVER_TOKEN_KEY='riverCartazeamentoAccessToken';
-const RIVER_VALID_KEY='riverCartazeamentoAccessValidatedAt';
-let riverAccessToken=sessionStorage.getItem(RIVER_TOKEN_KEY)||'';
-let resolverToken=null;
-const tokenRecebido=new Promise(resolve=>{resolverToken=resolve});
-
-function avisarCentral(){
-  if(window.parent!==window){
-    window.parent.postMessage({type:'RIVER_CARTAZEAMENTO_READY'},'*');
-  }
+const NOMES_LAYOUT={mao:'Modelo à mão',padrao:'Padrão',foto:'Oferta Amarela — referência',amarelo_total:'Amarelo Total',vermelho:'Vermelho Comercial',azul:'Azul + Amarelo',preto:'Preto + Amarelo',classico:'Varejo Clássico',oferta:'Super Oferta',moderno:'Moderno',premium:'Premium',impacto:'Impacto'};
+function obterDados(){try{return JSON.parse(sessionStorage.getItem('riverCartazeamentoDados')||'null')}catch(e){return null}}
+const dados=obterDados();
+function voltarEditar(){window.location.href='/'}
+function nomeTamanho(t){return ({P:'P — 9 placas por A4',M:'M — 2 placas por A4',G:'G — 1 folha A4',GG:'GG — 2 folhas A4',XG:'XG — 4 folhas A4',GH:'G Horizontal — 1 folha A4 (deitada)',MH:'M Horizontal — 4 placas por A4 (deitada)'})[t]||t||'—'}
+function mostrarErro(msg){document.getElementById('status').textContent='Erro';document.getElementById('paginas').innerHTML='<div class="carregando">'+msg+'</div>'}
+async function carregarPrevia(){
+ if(!dados||!Array.isArray(dados.produtos)||!dados.produtos.length){mostrarErro('Nenhuma placa foi encontrada. Volte à criação e preencha os dados.');return}
+ document.getElementById('tamanho').textContent=nomeTamanho(dados.tamanho);
+ document.getElementById('layout').textContent=NOMES_LAYOUT[dados.layout]||dados.layout||'—';
+ document.getElementById('produtos').textContent=dados.produtos.map(p=>p.nome).filter(Boolean).join(', ')||'—';
+ try{
+  const r=await fetch('/gerar-previews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...dados,edicao:null})});
+  const j=await r.json();if(!r.ok||j.erro)throw new Error(j.erro||'Não foi possível gerar a revisão.');
+  const box=document.getElementById('paginas');box.innerHTML='';
+  j.paginas.forEach(p=>{const fig=document.createElement('figure');fig.className='pagina-pdf';const img=document.createElement('img');img.src='data:image/png;base64,'+p.imagem;img.alt='Prévia da página '+p.numero;const cap=document.createElement('figcaption');cap.textContent='Página '+p.numero+' de '+j.paginas.length;fig.append(img,cap);box.appendChild(fig)});
+  document.getElementById('status').textContent=j.paginas.length+' página(s)';
+ }catch(e){console.error(e);mostrarErro(e.message||'Não foi possível gerar a prévia.')}
 }
-
-window.addEventListener('message',async e=>{
-  if(e.data?.type!=='RIVER_CARTAZEAMENTO_AUTH')return;
-  if(e.source!==window.parent)return;
-  const expectedOrigin = document.referrer ? new URL(document.referrer).origin : '';
-  if(expectedOrigin && e.origin!==expectedOrigin)return;
-  const incomingToken = e.data.accessToken || e.data.token;
-  if(!incomingToken)return;
-  riverAccessToken=incomingToken;
-  sessionStorage.setItem(RIVER_TOKEN_KEY,riverAccessToken);
-  if(resolverToken){resolverToken(riverAccessToken);resolverToken=null;}
-});
-
-function authHeaders(){
-  return {
-    'Content-Type':'application/json',
-    'Authorization':'Bearer '+riverAccessToken
-  };
-}
-
-async function validarEditor(){
-  avisarCentral();
-  if(!riverAccessToken){
-    try{
-      riverAccessToken=await Promise.race([
-        tokenRecebido,
-        new Promise((_,reject)=>setTimeout(()=>reject(Error('Sessão não recebida da Central.')),15000))
-      ]);
-    }catch(_){
-      alert('Sessão não encontrada. Volte para a Central e abra o Cartazeamento novamente.');
-      return false;
-    }
-  }
-
-  const validadoEm=Number(sessionStorage.getItem(RIVER_VALID_KEY)||0);
-  if(validadoEm && (Date.now()-validadoEm)<30000) return true;
-
-  const r=await fetch('/api/sessao',{headers:{Authorization:'Bearer '+riverAccessToken}});
-  const j=await r.json().catch(()=>({}));
-  if(!r.ok){
-    sessionStorage.removeItem(RIVER_TOKEN_KEY);
-    sessionStorage.removeItem(RIVER_VALID_KEY);
-    alert(j.erro||'Sessão expirada.');
-    return false;
-  }
-  sessionStorage.setItem(RIVER_VALID_KEY,String(Date.now()));
-  return true;
-}
-
-const dadosSalvos=sessionStorage.getItem('riverCartazeamentoDados');
-let dados=null;
-
-if(dadosSalvos){
-  try{
-    dados=JSON.parse(dadosSalvos);
-  }catch(e){
-    console.error('Erro ao ler os dados da placa:',e);
-  }
-}
-
-function nomeLayout(layout){
-  const nomes={
-    classico:'Varejo Clássico',
-    oferta:'Super Oferta',
-    moderno:'Moderno',
-    premium:'Premium',
-    impacto:'Impacto',
-    atacado:'Atacado',
-    economico:'Econômico',
-    supermercado:'Supermercado',
-    oferta_vermelha:'Oferta Vermelha',
-    destaque:'Destaque Azul'
-  };
-  return nomes[layout]||layout||'—';
-}
-
-function textoTamanho(tamanho){
-  const nomes={
-    P:'P — até 9 por folha A4',
-    M:'M — até 2 por folha A4',
-    G:'G — 1 placa por folha A4 (várias páginas)',
-    GG:'GG — 2 folhas A4',
-    XG:'XG — 4 folhas A4'
-  };
-  return nomes[tamanho]||tamanho||'—';
-}
-
-async function gerarPreview(){
-  const area=document.getElementById('previewPlaca');
-
-  if(!dados){
-    area.innerHTML='<div class="carregando">Nenhuma placa foi carregada.</div>';
-    return false;
-  }
-
-  try{
-    /*
-     * IMPORTANTE:
-     * A revisão envia somente os dados do formulário.
-     * Não envia posições, tamanhos ou edições do antigo editor.
-     * Assim a imagem de revisão é gerada pelo mesmo motor do PDF.
-     */
-    const dadosRevisao={
-      produtos:Array.isArray(dados.produtos)?dados.produtos:[],
-      tamanho:dados.tamanho||'G',
-      layout:dados.layout||'classico'
-    };
-
-    const r=await fetch('/gerar-preview',{
-      method:'POST',
-      headers:authHeaders(),
-      body:JSON.stringify(dadosRevisao)
-    });
-
-    if(!r.ok){
-      let mensagem='Não foi possível gerar a prévia.';
-      try{
-        const j=await r.json();
-        if(j.erro) mensagem=j.erro;
-      }catch(_){}
-      throw Error(mensagem);
-    }
-
-    const blob=await r.blob();
-    const url=URL.createObjectURL(blob);
-
-    area.innerHTML='';
-    const img=document.createElement('img');
-    img.id='imagemPlaca';
-    img.alt='Prévia da placa';
-    img.src=url;
-    area.appendChild(img);
-
-    return true;
-  }catch(e){
-    console.error('Erro ao gerar prévia:',e);
-    area.innerHTML='<div class="carregando">Não foi possível gerar a prévia da placa.</div>';
-    return false;
-  }
-}
-
-function voltarFormulario(){
-  window.location.href='/';
-}
-
-async function obterPdf(urlEndpoint){
-  if(!(await validarEditor())) return null;
-
-  const dadosFinais={
-    produtos:Array.isArray(dados?.produtos)?dados.produtos:[],
-    tamanho:dados?.tamanho||'G',
-    layout:dados?.layout||'classico'
-  };
-
-  const r=await fetch(urlEndpoint,{
-    method:'POST',
-    headers:authHeaders(),
-    body:JSON.stringify(dadosFinais)
-  });
-
-  if(!r.ok){
-    let mensagem='Não foi possível gerar o PDF.';
-    try{
-      const j=await r.json();
-      if(j.erro) mensagem=j.erro;
-    }catch(_){}
-    throw Error(mensagem);
-  }
-
-  return await r.blob();
-}
-
-async function finalizarPlaca(){
-  try{
-    const blob=await obterPdf('/gerar-pdf');
-    if(!blob)return;
-
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement('a');
-    a.href=url;
-    a.download='placas_final.pdf';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-
-    setTimeout(()=>URL.revokeObjectURL(url),60000);
-  }catch(err){
-    console.error(err);
-    alert(err.message||'Não foi possível gerar o PDF final.');
-  }
-}
-
-async function imprimirPlaca(){
-  /*
-   * Abre a janela imediatamente no clique para evitar bloqueio
-   * de pop-up. O PDF é gerado depois e carregado nessa janela.
-   */
-  const janela=window.open('about:blank','_blank');
-
-  if(!janela){
-    alert('O navegador bloqueou a janela de impressão. Permita pop-ups para o Cartazeamento e tente novamente.');
-    return;
-  }
-
-  janela.document.write(
-    '<!doctype html><html lang="pt-BR"><head><title>Preparando impressão...</title></head><body style="font-family:Arial;text-align:center;padding:50px">Preparando o PDF para impressão...</body></html>'
-  );
-  janela.document.close();
-
-  try{
-    const blob=await obterPdf('/imprimir-pdf');
-    if(!blob){
-      janela.close();
-      return;
-    }
-
-    const url=URL.createObjectURL(blob);
-    janela.location.href=url;
-
-    setTimeout(()=>URL.revokeObjectURL(url),120000);
-  }catch(err){
-    console.error(err);
-    janela.close();
-    alert(err.message||'Não foi possível preparar a impressão.');
-  }
-}
-
-async function iniciar(){
-  avisarCentral();
-
-  if(!dados){
-    document.getElementById('previewPlaca').innerHTML='<div class="carregando">Nenhuma placa foi carregada.</div>';
-    return;
-  }
-
-  document.getElementById('infoTamanho').textContent=textoTamanho(dados.tamanho);
-  document.getElementById('infoLayout').textContent=nomeLayout(dados.layout);
-  document.getElementById('infoProdutos').textContent=String((dados.produtos||[]).length);
-
-  await gerarPreview();
-}
-
-(async()=>{
-  if(await validarEditor()){
-    await iniciar();
-  }
-})();
+async function obterPDF(rota){if(!dados)throw new Error('Não há placas para processar.');const r=await fetch(rota,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...dados,edicao:null})});if(!r.ok){let msg='Não foi possível gerar o PDF.';try{const j=await r.json();if(j.erro)msg=j.erro}catch(_){}throw new Error(msg)}return await r.blob()}
+async function baixarPDF(){const b=document.getElementById('baixar');b.disabled=true;try{const blob=await obterPDF('/gerar-pdf');const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='River_Cartazeamento_placas.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}catch(e){alert(e.message)}finally{b.disabled=false}}
+async function imprimirPlacas(){const b=document.getElementById('imprimir');b.disabled=true;const janela=window.open('about:blank','_blank');try{const blob=await obterPDF('/imprimir-pdf');const url=URL.createObjectURL(blob);if(janela){janela.location.href=url;setTimeout(()=>URL.revokeObjectURL(url),60000)}else{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}}catch(e){if(janela)janela.close();alert(e.message)}finally{b.disabled=false}}
+carregarPrevia();
 </script>
 </body>
 </html>
