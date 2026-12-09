@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Tech — Controle RH</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="central-extra.css">
+<link rel="stylesheet" href="river-theme.css"><link rel="stylesheet" href="rh-extra.css"></head>
+<body>
+<!-- PIN: nada do Controle RH aparece antes de o PIN ser validado -->
+<div class="pin-gate" id="pinGate">
+  <form class="pin-card" id="pinForm" autocomplete="off">
+    <div class="lock">🔒</div>
+    <h2 id="pinTitulo">Verificando…</h2>
+    <p id="pinTexto">Aguarde um instante.</p>
+    <div id="pinEntrarBox" hidden><input id="pinEntrar" type="password" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" aria-label="PIN"></div>
+    <div id="pinCriarBox" hidden>
+      <input id="pinNovo" type="password" inputmode="numeric" maxlength="8" placeholder="Novo PIN" autocomplete="off" aria-label="Novo PIN">
+      <input id="pinConf" type="password" inputmode="numeric" maxlength="8" placeholder="Repita o PIN" autocomplete="off" aria-label="Repita o PIN">
+    </div>
+    <button type="submit" class="primary-btn" id="pinBtn" hidden>Entrar</button>
+    <div id="pinMsg" class="rt-msg" aria-live="polite"></div>
+    <a href="index.html">← Voltar para a Central</a>
+  </form>
+</div>
+
+<main class="module-page rt-screen" id="app" hidden>
+  <div class="module-top">
+    <a class="module-brand" href="index.html"><img src="img/logo.png" alt="River Tech"><span><b>RIVER TECH</b><small>CONTROLE RH</small></span></a>
+    <div class="module-top-actions"><span class="badge" data-client-name></span><a class="back-central" href="index.html">← Voltar para a Central</a><button class="secondary" id="out">Sair</button></div>
+  </div>
+
+  <section class="hero"><span class="eyebrow">PONTO E HORAS</span><h1>Controle RH</h1><p>Ponto digital, escalas, banco de horas, faltas, férias, documentos e relatórios dos seus funcionários, em um só lugar.</p>
+    <div class="rt-term"><a class="primary-btn" style="display:inline-flex;align-items:center;text-decoration:none" id="btnTerminal" href="rh-ponto.html" target="_blank" rel="noopener">🕒 Abrir terminal de ponto</a></div>
+    <p class="rt-note">Endereço para abrir no tablet: <code id="termUrl"></code> <button type="button" class="rt-mini" id="copyTerm">Copiar</button></p>
+  </section>
+
+  <nav class="rt-tabs" id="tabs">
+    <button type="button" class="on" data-tab="horas">Acompanhamento</button>
+    <button type="button" data-tab="ajustes">Ajustes</button>
+    <button type="button" data-tab="colab">Colaboradores</button>
+  </nav>
+
+  <!-- ACOMPANHAMENTO -->
+  <section class="rt-panel" id="p-horas">
+    <div class="module-card">
+      <div class="rt-toolbar">
+        <div class="field"><label for="mes">Mês</label><input id="mes" type="month"></div>
+        <div class="field grow"><label for="selCol">Colaborador</label><select id="selCol"><option value="">Todos os colaboradores</option></select></div>
+        <button class="ghost-btn" id="btnReload" type="button">↻ Atualizar</button>
+        <button class="ghost-btn" id="btnEspelho" type="button">📄 Espelho de horas (PDF)</button>
+        <button class="ghost-btn" id="btnCsv" type="button">⬇ Exportar CSV</button>
+      </div>
+      <div id="presentes" class="rt-note" style="margin:0 0 12px"></div>
+      <div id="horasMsg" class="rt-msg"></div>
+      <div class="rt-table-wrap"><table class="rt-table"><thead id="horasHead"></thead><tbody id="horasBody"></tbody></table></div>
+      <p class="rt-note">Horas calculadas pelos pares entrada → saída. Dias com pendência (entrada ou saída faltando) não entram no saldo até serem ajustados. Dias de folga, faltas e feriados ainda não são tratados.</p>
+    </div>
+  </section>
+
+  <!-- AJUSTES -->
+  <section class="rt-panel" id="p-ajustes" hidden>
+    <div class="module-card">
+      <h2>Registrar ajuste manual</h2>
+      <p class="rt-note" style="margin:0 0 12px">Use quando o colaborador esquecer de registrar a entrada ou a saída. O ajuste fica identificado como “Manual”, com a observação.</p>
+      <form id="formAjuste" class="rt-form" autocomplete="off">
+        <div class="field wide"><label for="ajCol">Colaborador</label><select id="ajCol" required></select></div>
+        <div class="field"><label for="ajData">Data</label><input id="ajData" type="date" required></div>
+        <div class="field"><label for="ajHora">Hora</label><input id="ajHora" type="time" required></div>
+        <div class="field"><label for="ajTipo">Tipo</label><select id="ajTipo"><option value="entrada">Entrada</option><option value="saida">Saída</option></select></div>
+        <div class="field wide"><label for="ajObs">Observação (obrigatória)</label><input id="ajObs" placeholder="Ex.: esqueceu de registrar a saída" required minlength="5"></div>
+        <div class="field"><button class="primary-btn" type="submit">Registrar ajuste</button></div>
+      </form>
+      <div id="ajMsg" class="rt-msg"></div>
+    </div>
+    <div class="module-card" style="margin-top:16px">
+      <h2>Pendências do mês</h2>
+      <div id="pendencias" class="rt-empty">Carregando…</div>
+    </div>
+    <div class="module-card" style="margin-top:16px">
+      <h2>Histórico de ajustes e cancelamentos</h2>
+      <div id="historico" class="rt-empty">Carregando…</div>
+    </div>
+  </section>
+
+  <!-- COLABORADORES -->
+  <section class="rt-panel" id="p-colab" hidden>
+    <div class="module-card">
+      <h2 id="colabTitulo">Cadastrar colaborador</h2>
+      <form id="formColab" class="rt-form" autocomplete="off">
+        <div class="field wide"><label for="cNome">Nome</label><input id="cNome" required placeholder="Nome completo"></div>
+        <div class="field"><label for="cCodigo">Código do cartão</label><input id="cCodigo" required maxlength="20" placeholder="Ex.: 483920"></div>
+        <div class="field"><label>&nbsp;</label><button class="ghost-btn" type="button" id="btnGerar">Gerar código</button></div>
+        <div class="field wide"><label for="cCargo">Cargo / setor</label><input id="cCargo" placeholder="Opcional"></div>
+        <div class="field"><label for="cJornada">Jornada diária</label><input id="cJornada" type="time" value="08:00" required></div>
+        <div class="field"><button class="primary-btn" type="submit" id="btnSalvarColab">Salvar colaborador</button></div>
+        <div class="field"><button class="ghost-btn" type="button" id="btnCancelarEdicao" hidden>Cancelar edição</button></div>
+      </form>
+      <div id="cMsg" class="rt-msg"></div>
+      <p class="rt-note">O código vira o código de barras do cartão (letras sem acento, números, ponto, hífen e sublinhado). Cada código é único dentro da sua empresa.</p>
+    </div>
+    <div class="module-card" style="margin-top:16px">
+      <div class="rt-toolbar"><h2 style="margin:0;flex:1">Colaboradores</h2><button class="ghost-btn" type="button" id="btnTodosCartoes">🖨 Imprimir cartões dos ativos</button></div>
+      <div class="rt-table-wrap"><table class="rt-table"><thead><tr><th>Nome</th><th>Código</th><th>Cargo</th><th>Jornada</th><th>Situação</th><th></th></tr></thead><tbody id="colabBody"></tbody></table></div>
+    </div>
+    <div class="module-card" style="margin-top:16px">
+      <h2>Segurança: PIN de acesso</h2>
+      <p class="rt-note" style="margin:0 0 12px">O PIN é pedido sempre que o Controle RH é aberto e depois de 15 minutos sem uso. Troque-o se alguém que não deveria souber o PIN o conhecer.</p>
+      <form id="formPin" class="rt-sec" autocomplete="off">
+        <div class="field"><label for="pinAtual">PIN atual</label><input id="pinAtual" type="password" inputmode="numeric" maxlength="8" required></div>
+        <div class="field"><label for="pinNovo2">Novo PIN (4 a 8 números)</label><input id="pinNovo2" type="password" inputmode="numeric" maxlength="8" required></div>
+        <div class="field"><label for="pinConf2">Repita o novo PIN</label><input id="pinConf2" type="password" inputmode="numeric" maxlength="8" required></div>
+        <div class="field"><button class="primary-btn" type="submit">Alterar PIN</button></div>
+      </form>
+      <div id="pinAltMsg" class="rt-msg"></div>
+      <div class="actions"><button type="button" class="ghost-btn" id="btnBloquear">🔒 Bloquear agora</button></div>
+    </div>
+  </section>
+</main>
+
+<!-- Cartões para impressão -->
+<div class="cards-sheet" id="cardsSheet"></div>
+<div class="espelho-sheet" id="espelhoSheet"></div>
+
+<!-- Cancelar registro -->
+<div class="rt-dialog" id="dlgCancel" hidden role="dialog" aria-modal="true">
+  <div class="rt-dialog-card">
+    <h3>Cancelar registro</h3>
+    <p class="rt-note" id="cancelInfo" style="margin:4px 0 0"></p>
+    <div class="field"><label for="cancelMotivo">Motivo (obrigatório)</label><textarea id="cancelMotivo" placeholder="Ex.: leitura duplicada do cartão"></textarea></div>
+    <div id="cancelMsg" class="rt-msg"></div>
+    <div class="rt-dialog-actions"><button type="button" class="ghost-btn" id="cancelNao">Voltar</button><button type="button" class="primary-btn" id="cancelSim">Cancelar registro</button></div>
+  </div>
+</div>
+
+<!-- Prévia do cartão -->
+<div class="rt-dialog" id="dlgCartao" hidden role="dialog" aria-modal="true">
+  <div class="rt-dialog-card" style="width:min(420px,100%)">
+    <h3>Cartão do colaborador</h3>
+    <div id="cartaoPrev" style="margin:14px 0;display:flex;justify-content:center"></div>
+    <div class="rt-dialog-actions"><button type="button" class="ghost-btn" id="cartaoFechar">Fechar</button><button type="button" class="primary-btn" id="cartaoImprimir">Imprimir cartão</button></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="supabase.js"></script><script src="modulo-shell.js"></script><script src="barcode.js"></script><script src="rh.js"></script><script src="rh-engine.js"></script><script src="rh-extra.js"></script><script src="rh-extra-2.js"></script>
+</body></html>

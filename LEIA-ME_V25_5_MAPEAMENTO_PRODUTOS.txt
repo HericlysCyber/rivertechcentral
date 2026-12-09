@@ -1,0 +1,31 @@
+RIVER TECH CENTRAL — V25.5 | MAPEAMENTO DE PRODUTOS EXTERNOS
+
+BASE
+- Continuação direta da V25.4, preservando o teste real de conectividade DummyJSON.
+- Mantém a estrutura administrativa, fontes existentes, vínculo ERP e módulos anteriores.
+
+NOVIDADE
+- Botão “Visualizar mapeamento de produtos” em Admin > Integrações e fontes de dados.
+- A Edge Function dashboard-api recebe a ação preview_dummyjson_mapping.
+- Consulta somente GET https://dummyjson.com/products?limit=10 no servidor.
+- Converte os campos externos para nomes padronizados River Tech e apresenta a prévia dos 10 registros.
+- Campos: id_externo, nome, descricao, categoria, marca, sku, preco_api, estoque_api, disponibilidade e imagem_url.
+
+SEGURANÇA E LIMITES
+- Exige sessão válida, perfil Administrador Geral ativo e cliente Central selecionado/ativo.
+- Não grava produtos, estoque, configuração, credenciais ou histórico.
+- Não ativa fonte API, não altera fonte ativa, não altera vínculo ERP e não toca no ERP/PDV.
+- Preço e estoque são valores fictícios informados pela DummyJSON; não presumir moeda ou disponibilidade real.
+- A prévia não representa importação nem sincronização.
+
+INSTALAÇÃO
+1. Faça backup da Central atualmente em uso.
+2. Atualize admin.html e admin-integrations.js pelos arquivos desta versão.
+3. Atualize/publicar a Edge Function dashboard-api com o arquivo supabase/functions/dashboard-api/index.ts.
+4. Não é necessária migração SQL para esta etapa.
+5. No Supabase, confirme a função dashboard-api publicada no mesmo projeto da Central.
+6. Na Central, entre como Administrador Geral, abra Integrações e fontes de dados, selecione Danila Tavares e clique em “Visualizar mapeamento de produtos”.
+
+VALIDAÇÃO ESPERADA
+- Exibição de 10 produtos padronizados, totais informados pela API e tempo da consulta.
+- A prévia deve identificar claramente que os dados são fictícios e somente leitura.

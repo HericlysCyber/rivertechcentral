@@ -1,0 +1,33 @@
+# River Tech Central — V25.3 (Etapa 1: simulador seguro)
+
+## O que esta etapa entrega
+- Mantém a V25.2 original como base.
+- Adiciona `dashboard_api_integracoes`, separada das tabelas de integração ERP.
+- Adiciona a Edge Function `dashboard-api`.
+- Disponibiliza a ação administrativa `simulate`, que gera dados fictícios no formato esperado pelo Dashboard.
+- O simulador não grava configuração, não altera `dashboard_fontes`, não altera `dashboard_config` e não toca nos vínculos ERP.
+
+## Arquivos novos
+- `MIGRACAO_V25_3_API_SEGURA.sql`
+- `supabase/functions/dashboard-api/index.ts`
+
+## Aplicação
+1. Faça backup do projeto Supabase e mantenha a V25.2 publicada.
+2. Execute o SQL no SQL Editor do projeto Central.
+3. Publique a função `dashboard-api` no mesmo projeto.
+4. Não desative nem edite o vínculo ERP da Danila.
+5. Para validar o simulador, chame a função com JWT de administrador:
+   ```json
+   {
+     "action": "simulate",
+     "data_inicio": "2026-11-01",
+     "data_fim": "2026-11-20"
+   }
+   ```
+6. A resposta terá `ok: true`, `modo: "SIMULACAO"` e `dados` com faturamento, vendas, labels, serie, produtos e categorias.
+
+## Limites deliberados desta etapa
+- O simulador usa dados fictícios; não é uma conexão real com TOTVS Protheus.
+- O conector externo real ainda não lê endpoint ou credenciais. A ação `read` retorna HTTP 501 de forma explícita até a etapa de configuração criptografada, teste real, validação contra SSRF e ativação controlada.
+- Não coloque tokens, senhas ou chaves em mensagens, HTML, JavaScript ou `dashboard_fontes.endpoint`.
+- Instalação desta etapa não muda a fonte ativa de nenhum cliente.

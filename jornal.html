@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>River Tech — Jornal de Ofertas</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="jornal.css"></head><body><main class="module-page"><div class="module-top"><a class="module-brand" href="index.html"><img src="img/logo.png" alt="River Tech"><span><b>RIVER TECH</b><small>JORNAL DE OFERTAS</small></span></a><div class="module-top-actions"><span class="badge" data-client-name></span><a class="back-central" href="index.html">← Voltar para a Central</a><button class="secondary" id="out">Sair</button></div></div>
+<section class="hero"><span class="eyebrow">ENCARTE PROMOCIONAL</span><h1>Jornal de Ofertas</h1><p>Monte o encarte com cabeçalho, validade, produtos e preços e prepare para impressão ou PDF.</p></section>
+<nav class="jtabs"><button type="button" class="on" data-view="criar">Criar Jornal</button><button type="button" data-view="lista">Jornais</button></nav>
+<div id="viewCriar">
+<div class="module-grid">
+<div class="module-card editor-card"><h2>Criar jornal</h2>
+
+<div class="editor-block">
+<label class="block-label">Itens por folha</label>
+<div class="itens-seg" id="itensSeg">
+<button type="button" data-n="6">6<small>3 × 2</small></button>
+<button type="button" data-n="9">9<small>3 × 3</small></button>
+<button type="button" data-n="12">12<small>4 × 3</small></button>
+<button type="button" data-n="16">16<small>4 × 4</small></button>
+</div>
+<div id="limiteBar" class="limite-bar"></div>
+</div>
+
+<div class="form-grid">
+<div class="field"><label>Título do jornal</label><input id="titulo" value="OFERTAS DA SEMANA"></div>
+<div class="field"><label>Cor do tema (barra e faixa de preço)</label><input id="destaque" type="color" value="#1769e0"></div>
+<div class="field"><label>Validade — início</label><input id="inicio" type="date"></div>
+<div class="field"><label>Validade — fim</label><input id="fim" type="date"></div>
+<div class="field wide"><label>Aviso de validade</label><input id="aviso" value="Ofertas válidas até durarem os estoques e/ou o período de vigência"></div>
+<div class="field"><label>Imagem do cabeçalho</label><input id="cabecalho" type="file" accept="image/*"></div>
+<div class="field"><label>Banner do rodapé (opcional)</label><input id="rodape" type="file" accept="image/*"></div>
+</div>
+
+<div class="actions"><button class="primary-btn" id="add">+ Adicionar item</button><button class="ghost-btn" id="saveJornal">Salvar encarte</button><button class="ghost-btn" id="print">Imprimir / Salvar PDF</button><button class="ghost-btn" id="novoJornal2">Novo jornal</button></div>
+<div id="rows" class="product-list"></div>
+<div id="saveJornalMsg" class="notice">Seu último encarte salvo fica disponível quando você entrar novamente.</div></div>
+
+<div class="module-card preview-card"><h2>Visualização</h2><div class="print-area"><div class="encarte" id="encarte"></div></div></div>
+</div>
+</div>
+<div id="viewLista" hidden><div class="lista-wrap"><div class="lista-top"><h2>Jornais</h2><button class="primary-btn" id="novoJornal">+ Novo jornal</button></div><div id="listaJornais"></div></div></div>
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="supabase.js"></script><script src="modulo-shell.js"></script><script src="jornal.js"></script></body></html>

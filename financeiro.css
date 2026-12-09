@@ -1,0 +1,85 @@
+/* V24 — Comercial, financeiro e área do cliente */
+.admin-section-nav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:8px;background:#eef4f8;border:1px solid #dce6ef;border-radius:13px}.admin-tab{border:0;border-radius:9px;background:transparent;color:#587086;padding:11px 15px;font-size:12px;font-weight:800;cursor:pointer}.admin-tab.active{background:#fff;color:#0868b6;box-shadow:0 3px 12px #17324d12}.admin-extra-panel{background:#fff;border:1px solid #dce6ef;border-radius:18px;padding:26px;box-shadow:0 16px 42px rgba(31,67,96,.07)}.admin-extra-panel[hidden]{display:none}.admin-extra-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}.admin-extra-heading h2{margin:5px 0;color:#17324d;font-size:22px}.admin-extra-heading p{color:#7b8e9d;font-size:12px;line-height:1.5}.admin-extra-heading.compact{margin-top:34px}.admin-extra-card{padding:20px;margin-bottom:18px;border:1px solid #e0e8ef;border-radius:14px;background:#fff}.table-scroll,.finance-table-wrap{width:100%;overflow:auto}.commercial-table,.finance-table{width:100%;border-collapse:collapse;min-width:650px}.commercial-table th,.finance-table th{padding:12px;text-align:left;background:#f5f8fa;color:#718596;font-size:10px;text-transform:uppercase;letter-spacing:.6px}.commercial-table td,.finance-table td{padding:13px 12px;border-bottom:1px solid #edf1f4;color:#405b72;font-size:12px;vertical-align:middle}.commercial-table td strong,.finance-table td strong{display:block;color:#25445e}.commercial-table td small,.finance-table td small{display:block;margin-top:4px;color:#8798a7;font-size:10px;max-width:230px;overflow-wrap:anywhere}.price-edit{display:flex;align-items:center;gap:5px}.price-edit input{width:110px}.commercial-table input:not([type=checkbox]),.commercial-table select,.plan-edit-card input:not([type=checkbox]){height:36px;padding:0 9px;border:1px solid #dce5ec;border-radius:8px;color:#29465e;background:#fff}.small-save{padding:8px 11px;font-size:10px}.plan-edit-card{padding:18px;border:1px solid #e0e8ef;border-radius:13px;margin-bottom:12px}.plan-edit-fields{display:grid;grid-template-columns:1.3fr 1fr 2fr auto auto;gap:12px;align-items:end}.plan-edit-fields label,.billing-form-grid label,.billing-client-picker label,.billing-generate-row label{display:block;margin-bottom:6px;color:#647d90;font-size:10px;font-weight:800}.plan-edit-fields input{width:100%}.plan-description{min-width:160px}.inline-check{display:flex;align-items:center;gap:5px;font-size:10px;color:#61788c;white-space:nowrap}.plan-module-details{margin-top:14px;padding-top:12px;border-top:1px solid #edf1f4;color:#49677f;font-size:11px}.plan-module-details summary{cursor:pointer;font-weight:800}.plan-module-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.plan-module-checks label{display:flex;align-items:center;gap:6px;color:#526c80;font-size:10px}.plan-edit-footer{display:flex;justify-content:space-between;align-items:center;margin-top:13px}.muted-text{color:#9aa8b3;font-size:10px}.billing-admin-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}.billing-client-picker{padding:18px;border:1px solid #e0e8ef;border-radius:13px;background:#f8fafc;align-self:start}.billing-client-picker select,.billing-form-grid input,.billing-form-grid select,.billing-form-grid textarea,.billing-generate-row input{width:100%;padding:10px;border:1px solid #d7e2ea;border-radius:8px;background:#fff;color:#29465e;font:inherit;font-size:12px}.billing-client-summary{margin-top:15px;padding:12px;border-radius:9px;background:#fff;color:#718596;font-size:11px;line-height:1.5}.billing-client-summary strong,.billing-client-summary span{display:block}.billing-client-summary strong{color:#25445e}.billing-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field-wide{grid-column:1/-1}.billing-form-grid textarea{resize:vertical}.billing-checks{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}.billing-checks label{display:flex;align-items:center;gap:7px;color:#526c80;font-size:11px}.billing-generate-row{display:grid;grid-template-columns:minmax(160px,1fr) 145px 145px auto auto auto;gap:10px;align-items:end}.billing-generate-row h3,.admin-extra-card h3{color:#25445e;font-size:15px}.billing-generate-row p{margin-top:5px;color:#8798a7;font-size:11px}.invoice-status{display:inline-block;padding:5px 8px;border-radius:999px;background:#edf2f6;color:#64788a;font-size:10px;font-weight:800;text-transform:capitalize}.invoice-status.paga{background:#e8f7ef;color:#16814e}.invoice-status.vencida{background:#fff0ed;color:#b64d42}.invoice-status.cancelada,.invoice-status.falha{background:#fbecee;color:#b64d58}.invoice-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.link-button{border:0;background:none;color:#2879b8;font-size:10px;font-weight:800;cursor:pointer}.finance-access-button{display:inline-flex;padding:9px 12px;border-radius:9px;background:#eaf4fd;color:#0868b6;font-size:10px;font-weight:900;text-decoration:none;white-space:nowrap}.finance-access-button.visible{display:inline-flex}.finance-inline-link{display:inline-block;margin-top:12px;color:#0868b6;font-weight:800;font-size:12px}.finance-page,.prices-page{min-height:100vh;background:#f5f8fb}.finance-shell{width:min(1120px,calc(100% - 32px));margin:0 auto;padding:42px 0 70px}.finance-hero{padding:12px 0 28px}.finance-hero h1{margin:8px 0;color:#17324d;font-size:34px;letter-spacing:-.8px}.finance-hero p{color:#71859a;font-size:13px;line-height:1.6}.finance-alert{margin:0 0 18px;padding:14px 16px;border:1px solid #f1d6aa;border-radius:12px;background:#fff8eb;color:#96621a;font-size:12px;line-height:1.5}.finance-summary{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:28px}.finance-summary-card{padding:23px;border:1px solid #dce6ef;border-radius:16px;background:#fff;box-shadow:0 12px 32px #17324d0a}.finance-summary-card h2{margin:6px 0 10px;color:#23435e;font-size:20px}.finance-summary-card>strong{display:block;color:#0876c9;font-size:27px}.finance-summary-card>strong small,.public-plan-card>strong small,.public-module-card strong small{font-size:11px;color:#8293a2;font-weight:600}.finance-summary-meta{display:flex;gap:10px 22px;flex-wrap:wrap;margin:18px 0;color:#70879a;font-size:11px}.finance-contract-state{display:inline-block;padding:6px 10px;border-radius:999px;font-size:10px;font-weight:800}.finance-contract-state.active{background:#e8f7ef;color:#16814e}.finance-contract-state.inactive{background:#fbecee;color:#b64d58}.finance-section{margin-top:26px}.finance-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:13px}.finance-section-head h2{color:#193a55;font-size:19px}.finance-section-head p{margin-top:5px;color:#8798a7;font-size:11px}.finance-card{padding:16px;border:1px solid #dce6ef;border-radius:15px;background:#fff}.finance-link{display:inline-block;color:#0876c9;font-weight:800;font-size:11px;text-decoration:none}.copy-line{display:block;margin-top:6px;padding:0;border:0;background:none;color:#70879a;font-size:10px;text-decoration:underline;cursor:pointer}.finance-empty{padding:28px;text-align:center;color:#8496a5;font-size:12px}.finance-help{margin-top:28px;padding:15px;border-radius:11px;background:#edf4f9;color:#6e8496;font-size:11px;line-height:1.6}.finance-back{display:inline-flex;align-items:center;text-decoration:none}.public-plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.public-plan-card{position:relative;padding:22px;border:1px solid #dce6ef;border-radius:16px;background:#fff}.public-plan-card.featured{border-color:#79b6e6;box-shadow:0 12px 30px #0c72bd12}.public-plan-tag{display:inline-block;margin-bottom:8px;padding:5px 8px;border-radius:99px;background:#eaf4fd;color:#0876c9;font-size:9px;font-weight:900}.public-plan-card h3,.public-module-card h3{color:#24445e;font-size:16px}.public-plan-card p,.public-module-card p{min-height:36px;margin:8px 0 16px;color:#7e91a0;font-size:11px;line-height:1.5}.public-plan-card>strong{display:block;color:#0876c9;font-size:24px}.public-plan-card>a{display:block;margin-top:18px;padding:10px;text-align:center;border-radius:9px;background:#0b78c6;color:#fff;text-decoration:none;font-size:11px;font-weight:800}.public-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.public-module-card{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px;border:1px solid #dce6ef;border-radius:12px;background:#fff}.public-module-card p{min-height:0;margin:5px 0 0}.public-module-card strong{flex:0 0 auto;color:#0876c9;font-size:17px}.prices-page .finance-shell{padding-top:34px}
+@media(max-width:900px){.plan-edit-fields{grid-template-columns:1fr 1fr}.billing-admin-layout{grid-template-columns:1fr}.billing-generate-row{grid-template-columns:1fr 1fr}.public-plan-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:650px){.admin-extra-panel{padding:16px}.admin-extra-heading{align-items:flex-start;flex-direction:column}.billing-form-grid,.plan-module-checks,.public-plan-grid,.public-module-grid{grid-template-columns:1fr}.plan-edit-fields{grid-template-columns:1fr 1fr}.plan-description{grid-column:1/-1}.billing-generate-row{grid-template-columns:1fr}.finance-hero h1{font-size:28px}.finance-section-head{align-items:flex-start;flex-direction:column}.finance-access-button{font-size:9px;padding:8px}.finance-summary-meta{display:grid;grid-template-columns:1fr 1fr}.finance-back{font-size:10px}}
+
+.public-plan-contact{display:block;margin-top:18px;padding:10px;text-align:center;border-radius:9px;background:#edf4f9;color:#53738c;font-size:11px;font-weight:800}
+
+/* Notificações financeiras V1 */
+.notification-summary{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 16px;padding:14px 16px;border:1px solid #dce6ef;border-radius:12px;background:#f7fafc;color:#657e91;font-size:12px}.notification-summary strong{color:#0876c9;font-size:20px}.notification-filters{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:16px}.notification-filters label{display:grid;gap:6px;color:#647d90;font-size:11px;font-weight:800}.notification-filters select{min-width:190px;padding:9px;border:1px solid #d7e2ea;border-radius:8px;background:#fff;color:#29465e}.notification-table{min-width:700px}.notification-note{margin:10px 0;color:#7b8e9d;font-size:11px;line-height:1.6}.invoice-status.registrada{background:#eaf4fd;color:#0868b6}.invoice-status.pendente{background:#fff6e8;color:#98641b}.invoice-status.enviada{background:#e8f7ef;color:#16814e}
+
+/* Sino de notificações e estado de leitura — V2 */
+.central-top-actions{gap:10px}
+.notification-bell{position:relative;display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #dce6ef;border-radius:10px;background:#fff;color:#24445e;font:inherit;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.notification-bell>span:first-child{font-size:18px;line-height:1;color:#0876c9}
+.notification-bell-count{display:inline-flex;align-items:center;justify-content:center;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#e65345;color:#fff;font-size:10px;font-weight:900}
+.notification-bell-count[hidden]{display:none}
+.notification-heading-actions{display:flex;gap:8px;flex-wrap:wrap}
+.notification-table tr.notification-unread td{background:#f5faff}
+.notification-table tr.notification-unread td:nth-child(3)>strong:before{content:"";display:inline-block;width:7px;height:7px;margin:0 7px 1px 0;border-radius:50%;background:#0876c9}
+.notification-table tr.notification-read td{opacity:.78}
+.notification-read-label{color:#16814e;font-size:10px;font-weight:800}
+@media(max-width:650px){.notification-bell{padding:7px 9px}.notification-bell-label{display:none}.central-top-actions{gap:6px}.notification-heading-actions{width:100%}.notification-heading-actions button{flex:1}}
+
+
+/* ===== Ajustes V25.1 — navegação administrativa e identidade River Tech ===== */
+/* O workspace de clientes usa display:grid; sem esta regra o atributo hidden
+   pode ser sobrescrito pelo display do CSS e manter a tela ocupando espaço. */
+.central-admin-workspace[hidden],
+.admin-extra-panel[hidden] {
+  display: none !important;
+}
+
+/* Navegação: laranja River Tech como acento, mantendo o azul institucional. */
+.central-admin-page .admin-section-nav {
+  border-color: #f0d4bd;
+  background: linear-gradient(110deg, #fff7f0 0%, #f4f7fb 72%);
+}
+.central-admin-page .admin-tab {
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+.central-admin-page .admin-tab:hover {
+  color: #c75b16;
+  background: rgba(244, 126, 45, .09);
+}
+.central-admin-page .admin-tab.active {
+  color: #b94d0b;
+  background: #fff;
+  box-shadow: inset 0 -3px 0 #ef7b2d, 0 3px 12px rgba(23,50,77,.08);
+}
+.central-admin-page .primary-action,
+.central-admin-page button.primary-action {
+  background: linear-gradient(135deg, #f18a3a 0%, #df681c 100%);
+  border-color: #df681c;
+  box-shadow: 0 7px 18px rgba(224, 105, 29, .18);
+}
+.central-admin-page .primary-action:hover,
+.central-admin-page button.primary-action:hover {
+  background: linear-gradient(135deg, #f59a52 0%, #d85e13 100%);
+  box-shadow: 0 9px 22px rgba(224, 105, 29, .24);
+}
+.central-admin-page .eyebrow {
+  color: #d66a20;
+}
+.central-admin-page .notification-bell {
+  border-color: #f1d2ba;
+}
+.central-admin-page .notification-bell:hover {
+  color: #b94d0b;
+  background: #fff5ec;
+  border-color: #edb98f;
+}
+@media (max-width: 720px) {
+  .central-admin-page .admin-section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    scrollbar-width: thin;
+  }
+  .central-admin-page .admin-tab {
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+}

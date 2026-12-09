@@ -1,0 +1,1059 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Tech — Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="central-extra.css">
+<link rel="stylesheet" href="dashboard-polish.css">
+</head>
+
+<body>
+<main class="module-page dashboard-page">
+
+  <!-- CABEÇALHO -->
+  <div class="module-top">
+    <a class="module-brand" href="index.html">
+      <img src="img/logo.png" alt="River Tech">
+      <span><b>RIVER TECH</b><small>DASHBOARD</small></span>
+    </a>
+
+    <div class="module-top-actions">
+      <span class="badge" data-client-name></span>
+      <a class="back-central" href="index.html">← Voltar para a Central</a>
+      <button class="secondary" id="out">Sair</button>
+    </div>
+  </div>
+
+  <!-- APRESENTAÇÃO -->
+  <section class="dashboard-hero">
+    <div>
+      <span class="eyebrow">GESTÃO INTELIGENTE</span>
+      <h1>Dashboard</h1>
+      <p>
+        Acompanhe vendas, metas, estoque e resultados.
+        Transforme os dados da sua empresa em decisões.
+      </p>
+    </div>
+
+    <div class="dashboard-status">
+      <span class="status-dot"></span>
+      <span id="dashMsg">Aguardando consulta aos dados reais</span>
+    </div>
+  </section>
+
+  <!-- FILTROS GERAIS -->
+  <section class="module-card dashboard-toolbar">
+    <div class="toolbar-title">
+      <div>
+        <strong>Período de análise</strong>
+        <small>A fonte de dados é configurada pela administração da River Tech.</small>
+      </div>
+    </div>
+
+    <div class="dashboard-filters dashboard-filters-custom">
+
+      <div class="field">
+        <label for="dateStart">Data inicial</label>
+        <input id="dateStart" type="date">
+      </div>
+
+      <div class="field">
+        <label for="dateEnd">Data final</label>
+        <input id="dateEnd" type="date">
+      </div>
+
+      <div class="field" id="dashboardSourceField" hidden>
+        <label for="mode">Fonte dos dados</label>
+        <select id="mode">
+  <option value="erp" selected>ERP River Tech — Integração nativa</option>
+  <option value="csv">Banco de dados — Importação CSV</option>
+  <option value="api">API de outro sistema</option>
+</select>
+      </div>
+
+      <div class="field api-field" id="dashboardEndpointField" hidden>
+        <label for="endpoint">Endpoint JSON</label>
+        <input id="endpoint" placeholder="https://seu-sistema.com/api/indicadores">
+      </div>
+
+      <button class="primary-btn dashboard-refresh" id="load">
+        ↻ Atualizar
+      </button>
+    </div>
+
+    <div class="dashboard-quick-periods" aria-label="Períodos rápidos">
+      <button type="button" data-range="today">Hoje</button>
+      <button type="button" data-range="7">7 dias</button>
+      <button type="button" data-range="30">30 dias</button>
+      <button type="button" data-range="90">90 dias</button>
+      <button type="button" data-range="month">Este mês</button>
+      <button type="button" data-range="year">Este ano</button>
+    </div>
+  </section>
+
+  <div id="dashAlert" class="dash-warn" hidden></div>
+
+  <!-- NAVEGAÇÃO DAS QUATRO ÁREAS -->
+  <nav class="dashboard-navigation" aria-label="Áreas do Dashboard">
+
+    <button
+      type="button"
+      class="dashboard-tab active"
+      data-dashboard-tab="live"
+      aria-selected="true">
+      <span>01</span>
+      <strong>Mês ao vivo</strong>
+      <small>Visão atual da empresa</small>
+    </button>
+
+    <button
+      type="button"
+      class="dashboard-tab"
+      data-dashboard-tab="performance"
+      aria-selected="false">
+      <span>02</span>
+      <strong>Desempenho</strong>
+      <small>Resultados e comparações</small>
+    </button>
+
+    <button
+      type="button"
+      class="dashboard-tab"
+      data-dashboard-tab="evolution"
+      aria-selected="false">
+      <span>03</span>
+      <strong>Evolução</strong>
+      <small>Comparação entre períodos</small>
+    </button>
+
+    <button
+      type="button"
+      class="dashboard-tab"
+      data-dashboard-tab="import"
+      aria-selected="false">
+      <span>04</span>
+      <strong>Importação</strong>
+      <small>Entrada de dados</small>
+    </button>
+
+  </nav>
+
+  <!-- =====================================================
+       ÁREA 1 — MÊS AO VIVO
+  ====================================================== -->
+  <section class="dashboard-area active"
+           data-dashboard-area="live">
+
+    <div class="dashboard-section-heading">
+      <div>
+        <span class="eyebrow">ACOMPANHAMENTO EM TEMPO REAL</span>
+        <h2>Mês ao vivo</h2>
+        <p>Veja como a empresa está performando no período atual.</p>
+      </div>
+
+      <span class="dashboard-period-badge">Visão operacional</span>
+    </div>
+
+    <!-- PLANEJAMENTO COMERCIAL E INDICADORES -->
+    <section class="module-card dashboard-goals">
+
+      <div class="card-heading">
+        <div>
+          <span class="eyebrow">GESTÃO E PLANEJAMENTO COMERCIAL</span>
+          <h2>Resultado e meta de vendas</h2>
+          <small>
+            Acompanhe o faturamento da empresa e sua evolução em relação à meta.
+          </small>
+        </div>
+
+        <button type="button" class="secondary" id="openGoalSettings">
+          Configurar metas
+        </button>
+      </div>
+
+      <!-- META GERAL -->
+      <div class="goal-main-grid">
+
+        <div class="goal-highlight">
+          <small>Meta geral do mês</small>
+          <strong id="monthlyGoalValue">—</strong>
+          <span id="monthlyGoalMonth">Aguardando configuração</span>
+        </div>
+
+        <div class="goal-progress">
+
+          <div class="goal-progress-heading">
+            <span>Realizado no mês</span>
+            <strong id="monthlyGoalPercent">—</strong>
+          </div>
+
+          <div class="goal-progress-track">
+            <div id="monthlyGoalProgress" style="width:0%"></div>
+          </div>
+
+          <div class="goal-progress-footer">
+            <span>Realizado: <b id="monthlyGoalRealized">—</b></span>
+            <span>Restante: <b id="monthlyGoalRemaining">—</b></span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- METAS DIÁRIAS -->
+      <div class="goal-daily-grid">
+
+        <div class="goal-small-card">
+          <small>Meta necessária para hoje</small>
+          <strong id="dailyGoalValue">—</strong>
+          <span>Considera o resultado acumulado e os dias restantes.</span>
+        </div>
+
+        <div class="goal-small-card">
+          <small>Meta esperada acumulada</small>
+          <strong id="expectedGoalValue">—</strong>
+          <span>Referência proporcional até a data atual.</span>
+        </div>
+
+        <div class="goal-small-card">
+          <small>Vendas realizadas hoje</small>
+          <strong id="todaySalesValue">—</strong>
+          <span>Resultado das vendas do dia.</span>
+        </div>
+
+      </div>
+
+      <!-- INDICADORES DA EMPRESA -->
+      <div class="dashboard-goal-indicators">
+
+        <div class="dashboard-subsection-heading">
+          <div>
+            <h2>Indicadores da empresa</h2>
+            <small>
+              Resumo do faturamento e dos resultados do período selecionado.
+            </small>
+          </div>
+        </div>
+
+        <section class="dashboard-kpis" id="kpis"></section>
+
+      </div>
+
+      <!-- CONFIGURAÇÃO DE METAS -->
+      <details class="goal-settings-panel" id="goalSettingsPanel">
+
+        <summary>
+          Configurar meta geral e participação das categorias
+        </summary>
+
+        <div class="goal-settings-content">
+
+          <div class="dashboard-form-grid">
+
+            <div class="field">
+              <label for="goalMonth">Mês de referência</label>
+              <input type="month" id="goalMonth">
+            </div>
+
+            <div class="field">
+              <label for="generalMonthlyGoal">Meta mensal da empresa (R$)</label>
+              <input
+                type="number"
+                id="generalMonthlyGoal"
+                min="0"
+                step="0.01"
+                placeholder="100000,00"
+              >
+            </div>
+
+          </div>
+
+          <h3>Distribuição da meta por categoria</h3>
+
+          <p class="dash-help-text">
+            Defina a participação percentual de cada categoria. A soma deverá totalizar 100%.
+            A soma das participações deverá totalizar 100%.
+          </p>
+
+          <div class="goal-departments" id="goalDepartments">
+            <div class="goal-department-row">
+              <span>Categorias serão carregados dos dados da empresa.</span>
+            </div>
+          </div>
+
+          <div class="goal-percentage-summary">
+            <span>Total distribuído</span>
+            <strong id="goalPercentageTotal">0%</strong>
+            <span id="goalPercentageStatus">Aguardando distribuição</span>
+          </div>
+
+          <button type="button" class="primary-btn" id="saveGoalSettings">
+            Salvar configuração das metas
+          </button>
+
+        </div>
+      </details>
+
+    </section>
+
+    <!-- GRÁFICO E RESUMO -->
+    <section class="dashboard-main-grid">
+
+      <div class="module-card dashboard-chart-card">
+
+        <div class="card-heading">
+          <div>
+            <h2>Vendas por período</h2>
+            <small id="chartPeriod">Selecione um período e atualize</small>
+          </div>
+
+          <span class="chart-total" id="chartTotal"></span>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="salesChart"></canvas>
+        </div>
+
+        <div class="chart-labels" id="chartLabels"></div>
+
+      </div>
+
+      <div class="module-card">
+
+        <div class="card-heading">
+          <div>
+            <h2>Resumo</h2>
+            <small>Indicadores operacionais</small>
+          </div>
+        </div>
+
+        <div class="summary-list" id="details"></div>
+
+      </div>
+
+    </section>
+
+    <!-- DEPARTAMENTOS -->
+    <section class="module-card dashboard-departments">
+
+      <div class="card-heading">
+        <div>
+          <span class="eyebrow">ANÁLISE COMERCIAL</span>
+          <h2>Desempenho por categoria</h2>
+          <small>Vendas, participação e metas de cada categoria.</small>
+        </div>
+      </div>
+
+      <div class="dashboard-table-wrap">
+
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Categoria</th>
+              <th>Meta mensal</th>
+              <th>Vendido</th>
+              <th>Participação</th>
+              <th>Progresso</th>
+            </tr>
+          </thead>
+
+          <tbody id="departmentPerformance">
+            <tr>
+              <td colspan="5">Aguardando dados dos categorias.</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- PRODUTOS E CATEGORIAS -->
+    <section class="dashboard-bottom-grid">
+
+      <div class="module-card">
+
+        <div class="card-heading">
+          <div>
+            <h2>Produtos cadastrados</h2>
+            <small>Produtos registrados no banco de dados da empresa.</small>
+          </div>
+        </div>
+
+        <div class="product-pagination-toolbar">
+
+          <div class="field">
+            <label for="productSearch">Pesquisar produto</label>
+            <input
+              id="productSearch"
+              type="search"
+              placeholder="Nome ou código do produto..."
+            >
+          </div>
+
+          <div class="field">
+            <label for="productPageSize">Produtos por página</label>
+            <select id="productPageSize">
+              <option value="10" selected>10 produtos</option>
+              <option value="25">25 produtos</option>
+              <option value="50">50 produtos</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="ranking" id="products"></div>
+
+        <div class="product-pagination">
+
+          <small id="productPageInfo">Nenhum produto carregado</small>
+
+          <div class="product-pagination-buttons">
+            <button type="button" class="secondary" id="productPrev" disabled>
+              ← Anterior
+            </button>
+
+            <button type="button" class="secondary" id="productNext" disabled>
+              Próxima →
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="module-card">
+
+        <div class="card-heading">
+          <div>
+            <h2>Produtos por categoria</h2>
+            <small>Distribuição dos produtos cadastrados por categoria.</small>
+          </div>
+        </div>
+
+        <div class="categories" id="categories"></div>
+
+      </div>
+
+    </section>
+
+    <!-- ALERTAS -->
+    <section class="module-card dashboard-stock-alerts">
+
+      <div class="card-heading">
+        <div>
+          <span class="eyebrow">ATENÇÃO OPERACIONAL</span>
+          <h2>Alertas de produtos e estoque</h2>
+          <small>Identifique situações que precisam de acompanhamento.</small>
+        </div>
+      </div>
+
+      <div class="stock-alert-grid">
+
+        <div class="stock-alert-card">
+          <span class="stock-alert-icon">!</span>
+          <div>
+            <small>Produtos sem vendas</small>
+            <strong id="productsWithoutSales">—</strong>
+          </div>
+        </div>
+
+        <div class="stock-alert-card">
+          <span class="stock-alert-icon">!</span>
+          <div>
+            <small>Produtos sem estoque</small>
+            <strong id="productsOutOfStock">—</strong>
+          </div>
+        </div>
+
+        <div class="stock-alert-card">
+          <span class="stock-alert-icon">!</span>
+          <div>
+            <small>Estoque negativo</small>
+            <strong id="productsNegativeStock">—</strong>
+          </div>
+        </div>
+
+        <div class="stock-alert-card">
+          <span class="stock-alert-icon">!</span>
+          <div>
+            <small>Risco de ruptura</small>
+            <strong id="productsRuptureRisk">—</strong>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="dashboard-table-wrap">
+
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Estoque atual</th>
+              <th>Média diária vendida</th>
+              <th>Autonomia estimada</th>
+              <th>Situação</th>
+            </tr>
+          </thead>
+
+          <tbody id="stockAlertsTable">
+            <tr>
+              <td colspan="5">
+                Aguardando integração dos dados de estoque e vendas por produto.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <small class="dash-help-text">
+        O risco de ruptura deverá considerar o estoque atual e a média diária
+        de vendas do produto, calculando sua autonomia estimada.
+      </small>
+
+    </section>
+
+  </section>
+
+  <!-- =====================================================
+       ÁREA 2 — DESEMPENHO
+  ====================================================== -->
+  <section class="dashboard-area"
+           data-dashboard-area="performance"
+           hidden>
+
+    <div class="dashboard-section-heading">
+      <div>
+        <span class="eyebrow">ANÁLISE DE RESULTADOS</span>
+        <h2>Desempenho</h2>
+        <p>Compare o resultado atual com períodos equivalentes.</p>
+      </div>
+    </div>
+
+    <section class="module-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Parâmetros da análise</h2>
+          <small>Selecione a data e a categoria para analisar.</small>
+        </div>
+      </div>
+
+      <div class="dashboard-form-grid">
+
+        <div class="field">
+          <label for="performanceDate">Data de referência</label>
+          <input type="date" id="performanceDate">
+        </div>
+
+        <div class="field">
+          <label for="performanceDepartment">Categoria</label>
+          <select id="performanceDepartment">
+            <option value="">Todos os categorias</option>
+          </select>
+        </div>
+
+        <button type="button" class="primary-btn" id="loadPerformance">
+          Analisar desempenho
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="dashboard-kpis" id="performanceKpis">
+
+      <div class="module-card dashboard-empty-card">
+        <small>Vendas do dia</small>
+        <strong>—</strong>
+        <span>Aguardando análise</span>
+      </div>
+
+      <div class="module-card dashboard-empty-card">
+        <small>Meta do dia</small>
+        <strong>—</strong>
+        <span>Aguardando análise</span>
+      </div>
+
+      <div class="module-card dashboard-empty-card">
+        <small>Variação mensal</small>
+        <strong>—</strong>
+        <span>Aguardando análise</span>
+      </div>
+
+      <div class="module-card dashboard-empty-card">
+        <small>Variação anual</small>
+        <strong>—</strong>
+        <span>Aguardando análise</span>
+      </div>
+
+    </section>
+
+    <section class="module-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Comparativo de desempenho</h2>
+          <small>
+            Comparação com a mesma data do mês anterior e do ano anterior.
+          </small>
+        </div>
+      </div>
+
+      <div class="dashboard-table-wrap">
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Indicador</th>
+              <th>Período atual</th>
+              <th>Mês anterior</th>
+              <th>Ano anterior</th>
+              <th>Variação</th>
+            </tr>
+          </thead>
+
+          <tbody id="performanceComparison">
+            <tr>
+              <td colspan="5">Aguardando dados para comparação.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <section class="module-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Meta diária e vendas realizadas</h2>
+          <small>Visualização do planejado e do realizado.</small>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="performanceChart"></canvas>
+      </div>
+
+    </section>
+
+    <section class="module-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Desempenho dos categorias</h2>
+          <small>Resultados individuais e participação no total da loja.</small>
+        </div>
+      </div>
+
+      <div class="dashboard-table-wrap">
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Categoria</th>
+              <th>Meta diária</th>
+              <th>Venda realizada</th>
+              <th>Diferença</th>
+              <th>Resultado</th>
+            </tr>
+          </thead>
+
+          <tbody id="performanceDepartments">
+            <tr>
+              <td colspan="5">Aguardando dados dos categorias.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </section>
+
+  <!-- =====================================================
+       ÁREA 3 — EVOLUÇÃO
+  ====================================================== -->
+  <section class="dashboard-area"
+           data-dashboard-area="evolution"
+           hidden>
+
+    <div class="dashboard-section-heading">
+      <div>
+        <span class="eyebrow">ANÁLISE COMPARATIVA</span>
+        <h2>Evolução</h2>
+        <p>Descubra onde a empresa cresceu ou perdeu desempenho.</p>
+      </div>
+    </div>
+
+    <section class="module-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Escolha os períodos</h2>
+          <small>Compare dois intervalos de datas personalizados.</small>
+        </div>
+      </div>
+
+      <div class="evolution-period-grid">
+
+        <div class="evolution-period-card">
+          <h3>Período 1</h3>
+
+          <div class="field">
+            <label for="evolutionStart1">Data inicial</label>
+            <input type="date" id="evolutionStart1">
+          </div>
+
+          <div class="field">
+            <label for="evolutionEnd1">Data final</label>
+            <input type="date" id="evolutionEnd1">
+          </div>
+        </div>
+
+        <div class="evolution-period-card">
+          <h3>Período 2</h3>
+
+          <div class="field">
+            <label for="evolutionStart2">Data inicial</label>
+            <input type="date" id="evolutionStart2">
+          </div>
+
+          <div class="field">
+            <label for="evolutionEnd2">Data final</label>
+            <input type="date" id="evolutionEnd2">
+          </div>
+        </div>
+
+      </div>
+
+      <div class="dashboard-form-grid evolution-analysis-filters">
+
+        <div class="field">
+          <label for="evolutionLevel">Nível da análise</label>
+          <select id="evolutionLevel">
+            <option value="geral">Empresa inteira</option>
+            <option value="categoria">Categoria</option>
+            <option value="produto">Produto</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="evolutionDepartment">Categoria</label>
+          <select id="evolutionDepartment">
+            <option value="">Todos os categorias</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="evolutionProduct">Produto</label>
+          <select id="evolutionProduct">
+            <option value="">Selecione um produto</option>
+          </select>
+        </div>
+
+        <button type="button" class="primary-btn" id="loadEvolution">
+          Comparar períodos
+        </button>
+
+      </div>
+
+    </section>
+
+    <section class="dashboard-kpis" id="evolutionKpis">
+
+      <div class="module-card dashboard-empty-card">
+        <small>Total do período 1</small>
+        <strong>—</strong>
+        <span>Aguardando comparação</span>
+      </div>
+
+      <div class="module-card dashboard-empty-card">
+        <small>Total do período 2</small>
+        <strong>—</strong>
+        <span>Aguardando comparação</span>
+      </div>
+
+      <div class="module-card dashboard-empty-card">
+        <small>Diferença em R$</small>
+        <strong>—</strong>
+        <span>Aguardando comparação</span>
+      </div>
+
+      <div class="module-card dashboard-empty-card">
+        <small>Variação percentual</small>
+        <strong>—</strong>
+        <span>Aguardando comparação</span>
+      </div>
+
+    </section>
+
+    <section class="module-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Gráfico comparativo</h2>
+          <small>Visualize o comportamento dos dois períodos.</small>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="evolutionChart"></canvas>
+      </div>
+
+    </section>
+
+    <section class="module-card">
+
+      <div class="card-heading">
+        <div>
+          <h2>Detalhamento da evolução</h2>
+          <small>Resultados por categoria ou produto.</small>
+        </div>
+      </div>
+
+      <div class="dashboard-table-wrap">
+        <table class="dashboard-table">
+          <thead>
+            <tr>
+              <th>Descrição</th>
+              <th>Período 1</th>
+              <th>Período 2</th>
+              <th>Diferença</th>
+              <th>Variação</th>
+            </tr>
+          </thead>
+
+          <tbody id="evolutionDetails">
+            <tr>
+              <td colspan="5">Aguardando dados para comparação.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </section>
+
+  <!-- =====================================================
+       ÁREA 4 — IMPORTAÇÃO
+  ====================================================== -->
+  <section class="dashboard-area"
+           data-dashboard-area="import"
+           hidden>
+
+    <div class="dashboard-section-heading">
+      <div>
+        <span class="eyebrow">ENTRADA DE INFORMAÇÕES</span>
+        <h2>Importação de dados</h2>
+        <p>
+          Importe vendas, produtos e clientes comerciais de outros sistemas.
+        </p>
+      </div>
+
+      <span class="dashboard-period-badge">Importação CSV</span>
+    </div>
+
+    <section class="module-card dashboard-import">
+
+      <div class="card-heading">
+        <div>
+          <span class="eyebrow">IMPORTAÇÃO DE DADOS</span>
+          <h2>Importar dados de outro sistema</h2>
+          <small>
+            Envie planilhas CSV para alimentar os indicadores do Dashboard.
+          </small>
+        </div>
+      </div>
+
+      <div class="dashboard-import-form">
+
+        <div class="field">
+          <label for="importType">Tipo de informação</label>
+          <select id="importType">
+            <option value="VENDA">Vendas</option>
+            <option value="PRODUTO">Produtos</option>
+            <option value="CLIENTE">Clientes comerciais</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="csvFile">Arquivo CSV</label>
+          <input id="csvFile" type="file" accept=".csv,text/csv">
+        </div>
+
+        <button class="primary-btn" type="button" id="previewCsv">
+          Conferir arquivo
+        </button>
+
+      </div>
+
+      <div id="csvInstructions" class="dash-help">
+        <strong>Campos aceitos:</strong>
+
+        <p id="csvFields">
+          identificador_externo, nome, codigo, categoria, preco, custo, ativo
+        </p>
+
+        <small>
+          Use a primeira linha do CSV como cabeçalho.
+          Separe os campos com ponto e vírgula ou vírgula.
+        </small>
+      </div>
+
+      <div id="csvPreview" hidden>
+
+        <h3>Pré-visualização</h3>
+        <p id="csvSummary"></p>
+
+        <div style="overflow-x:auto">
+          <table id="csvTable">
+            <thead></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+
+          <button class="primary-btn" type="button" id="confirmCsv">
+            Confirmar importação
+          </button>
+
+          <button class="secondary" type="button" id="cancelCsv">
+            Cancelar
+          </button>
+
+        </div>
+
+      </div>
+
+      <div id="csvResult" class="dash-warn" hidden></div>
+
+    </section>
+
+    <section class="module-card dashboard-import-information">
+
+      <div class="card-heading">
+        <div>
+          <h2>Orientações para importação</h2>
+          <small>Cuidados para manter a qualidade dos dados.</small>
+        </div>
+      </div>
+
+      <ul>
+        <li>Utilize arquivos CSV com a primeira linha contendo os cabeçalhos.</li>
+        <li>Confira a pré-visualização antes de confirmar a importação.</li>
+        <li>Utilize identificadores externos consistentes para atualizar registros existentes.</li>
+        <li>Confira o resultado apresentado após a conclusão da importação.</li>
+      </ul>
+
+    </section>
+
+  </section>
+
+  <!-- =====================================================
+       RELATÓRIOS
+  ====================================================== -->
+  <section class="module-card dashboard-reports">
+
+    <div class="card-heading">
+      <div>
+        <span class="eyebrow">DOCUMENTOS E RESULTADOS</span>
+        <h2>Relatórios</h2>
+        <small>Exporte ou imprima os dados da área selecionada.</small>
+      </div>
+    </div>
+
+    <div class="dashboard-report-actions">
+
+      <button type="button" class="secondary" id="exportPdf">
+        <span>PDF</span>
+        Exportar relatório
+      </button>
+
+      <button type="button" class="secondary" id="exportCsv">
+        <span>CSV</span>
+        Exportar dados
+      </button>
+
+      <button type="button" class="secondary" id="printReport">
+        <span>▤</span>
+        Imprimir relatório
+      </button>
+
+    </div>
+
+    <small class="dash-help-text">
+      Os relatórios deverão respeitar a área selecionada, os filtros e o período da consulta.
+    </small>
+
+  </section>
+
+</main>
+
+<!-- NAVEGAÇÃO DAS ÁREAS -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const tabs = document.querySelectorAll("[data-dashboard-tab]");
+  const areas = document.querySelectorAll("[data-dashboard-area]");
+
+  function ativarArea(selected) {
+
+    tabs.forEach(tab => {
+      const active = tab.dataset.dashboardTab === selected;
+
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+
+    areas.forEach(area => {
+      const active = area.dataset.dashboardArea === selected;
+
+      area.classList.toggle("active", active);
+      area.hidden = !active;
+    });
+
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      ativarArea(tab.dataset.dashboardTab);
+    });
+  });
+
+  const goalSettingsButton = document.getElementById("openGoalSettings");
+  const goalSettingsPanel = document.getElementById("goalSettingsPanel");
+
+  if (goalSettingsButton && goalSettingsPanel) {
+
+    goalSettingsButton.addEventListener("click", () => {
+
+      goalSettingsPanel.open = !goalSettingsPanel.open;
+
+      if (goalSettingsPanel.open) {
+        goalSettingsPanel.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest"
+        });
+      }
+
+    });
+
+  }
+
+});
+</script>
+
+<!-- SCRIPTS ORIGINAIS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="modulo-shell.js"></script>
+<script src="dashboard.js"></script>
+
+</body>
+</html>

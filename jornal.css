@@ -1,0 +1,154 @@
+/* jornal.css — só do módulo Jornal de Ofertas (carregar DEPOIS do style.css) */
+
+/* ===== Editor ===== */
+.editor-block{margin-bottom:16px}
+.block-label{display:block;margin:0 0 8px;font-size:12px;font-weight:800;color:#405b72;text-transform:uppercase;letter-spacing:.6px}
+.field.wide{grid-column:1/-1}
+.itens-seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.itens-seg button{
+  min-height:64px;padding:6px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  border:2px solid #d9e3ec;border-radius:12px;background:#fff;color:#234;
+  font-size:24px;font-weight:800;line-height:1;
+}
+.itens-seg button small{font-size:10px;font-weight:700;color:#7c8f9f}
+.itens-seg button.on{border-color:#1769e0;background:#eaf2ff;color:#1769e0}
+.itens-seg button.on small{color:#1769e0}
+.limite-bar{
+  margin-top:10px;padding:10px 14px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  border:1px solid #d6e8ff;border-radius:12px;background:#eef6ff;color:#27506f;font-size:13px;
+}
+.limite-bar.cheio{border-color:#ffd9a3;background:#fff4e5;color:#8a5200}
+.limite-bar b{font-size:15px}
+.folha-sep{margin:16px 0 2px;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#1769e0}
+.folha-sep:after{content:"";flex:1;height:1px;background:#cfe0f7}
+.mini-label{font-size:9px;text-transform:uppercase;letter-spacing:.6px;color:#7c8f9f;font-weight:800;margin-bottom:-4px}
+.price-field select{width:100%;min-width:0;height:36px;padding:0 8px;border:1px solid #d5e0e8;border-radius:10px;background:#fbfcfd;font:inherit;font-size:12px}
+
+/* ===== Encarte (preview e impressão) ===== */
+.encarte{
+  --enc-theme:#1769e0;
+  --enc-head-ratio:3.2;
+  max-width:900px;margin:0 auto;padding:0;
+  background:transparent;box-shadow:none;
+  display:flex;flex-direction:column;gap:18px;
+  font-family:Arial,Helvetica,sans-serif;
+}
+
+.enc-folha-tag{margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#7c8f9f}
+.enc-folha{
+  container-type:inline-size;
+  display:flex;flex-direction:column;
+  aspect-ratio:210/297;
+  background:#fff;border-radius:10px;overflow:hidden;
+  box-shadow:0 4px 18px rgba(0,0,0,.12);
+}
+
+/* cabeçalho centralizado e proporcional */
+.enc-header{
+  position:relative;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  aspect-ratio:var(--enc-head-ratio);
+  overflow:hidden;
+  background:var(--enc-theme);
+}
+.enc-header img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.enc-title{margin:0;padding:0 5cqw;color:#fff;font-size:7cqw;line-height:1.1;text-align:center;letter-spacing:.5px}
+.enc-header:not(.sem-img) .enc-title{display:none}
+
+.enc-validade{
+  flex:none;
+  display:flex;justify-content:space-between;gap:10px;
+  padding:1.1cqw 2.4cqw;
+  background:var(--enc-theme);color:#fff;
+  font-size:max(8px,1.6cqw);font-weight:700;
+}
+.enc-validade span:last-child{white-space:nowrap}
+
+.enc-grid{
+  flex:1 1 0;min-height:0;
+  display:grid;
+  grid-template-columns:repeat(var(--encarte-columns,4),minmax(0,1fr));
+  grid-template-rows:repeat(var(--encarte-rows,3),minmax(0,1fr));
+  gap:8px;padding:10px;
+}
+.enc-banner{flex:none;aspect-ratio:4/1;overflow:hidden}
+.enc-banner img{width:100%;height:100%;object-fit:cover;display:block}
+.enc-footer{flex:none;padding:5px;text-align:center;font-size:max(7px,1.4cqw);color:#8493a0}
+
+/* ===== Card do produto ===== */
+.enc-card{
+  container-type:inline-size;
+  display:flex;flex-direction:column;min-width:0;min-height:0;
+  padding:6px;
+  background:linear-gradient(#fff,#eaf0f8);
+  border:1px solid #d3dfee;border-radius:10px;
+}
+.enc-img{position:relative;flex:1 1 0;min-height:16px;overflow:hidden}
+.enc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.enc-img .product-placeholder{position:absolute;inset:0;font-size:max(7px,6cqw)}
+.enc-nome{
+  display:block;flex:none;margin:4px 0 2px;min-height:2.4em;
+  font-size:max(6px,5.6cqw);line-height:1.2;text-transform:uppercase;color:#1c1c1c;
+}
+.enc-de{
+  flex:none;min-height:1.3em;
+  font-size:max(6px,5.4cqw);color:#555;
+  text-decoration:line-through;text-decoration-color:#d11;text-decoration-thickness:.12em;
+}
+
+/* faixa de preço */
+.enc-preco{
+  flex:none;margin-top:auto;
+  display:flex;align-items:center;justify-content:center;gap:2cqw;
+  padding:2cqw 3cqw;overflow:hidden;white-space:nowrap;
+  color:#fff;font-weight:800;line-height:1;
+  border-radius:10px;
+  background:var(--enc-theme);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--enc-theme) 82%,#fff) 0%,var(--enc-theme) 42%,color-mix(in srgb,var(--enc-theme) 78%,#000) 100%);
+  box-shadow:0 2px 4px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.35);
+}
+.enc-rs{font-size:7cqw}
+.enc-int{font-size:24cqw;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.enc-cent{display:flex;flex-direction:column;align-items:flex-start;align-self:flex-start;margin-top:3cqw;font-size:11cqw}
+.enc-un{align-self:flex-end;font-size:5cqw}
+
+/* ===== Impressão ===== */
+@media print{
+  @page{size:A4;margin:0}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .encarte{display:block;max-width:none;gap:0}
+  .jtabs,#viewLista,.enc-folha-tag{display:none!important}
+  .enc-sheet{height:296mm;overflow:hidden;break-after:page;break-inside:avoid}
+  .enc-sheet:last-child{break-after:auto}
+  .enc-folha{width:100%;height:100%;aspect-ratio:auto;border-radius:0;box-shadow:none}
+}
+@media(max-width:560px){
+  .itens-seg button{font-size:20px;min-height:58px}
+}
+
+/* ===== Abas e lista de jornais ===== */
+.jtabs{display:flex;gap:4px;margin:0 0 18px;border-bottom:1px solid #dce7f0}
+.jtabs button{min-height:44px;padding:0 18px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#6b7f90;font-weight:700}
+.jtabs button.on{color:#1769e0;border-bottom-color:#1769e0}
+.lista-wrap{max-width:760px;margin:0 auto;display:grid;gap:12px}
+.lista-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lista-top h2{margin:0}
+.mes-grupo{background:#fff;border:1px solid #dce7f0;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(20,40,70,.05)}
+.mes-head{width:100%;min-height:54px;display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:0;background:#fff;color:#163047;text-align:left}
+.mes-head .chev{color:#1769e0;transition:transform .15s}
+.mes-grupo.aberto .chev{transform:rotate(90deg)}
+.mes-nome{flex:1;font-size:16px;font-weight:800}
+.mes-qtd{font-size:12px;font-weight:600;color:#8a9aaa}
+.mes-lista{border-top:1px solid #edf1f4}
+.jor-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid #f0f3f6}
+.jor-item:last-child{border-bottom:0}
+.jor-info b{display:block;font-size:14px}
+.jor-info span,.jor-info small{display:block;font-size:12px;color:#7c8f9f}
+.jor-badge{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:99px;background:#eaf2ff;color:#1769e0;font-size:10px;font-weight:800;vertical-align:middle}
+.jor-actions{display:flex;gap:6px;flex-wrap:wrap}
+.jor-actions button{min-height:34px;padding:0 12px;border:1px solid #d9e3ec;border-radius:9px;background:#f7fafc;color:#234;font-size:12px}
+.jor-actions button.abrir{background:#1769e0;border-color:#1769e0;color:#fff}
+.jor-actions button.excluir{background:#fff5f5;border-color:#f3d0d0;color:#a22}
+.lista-vazia{padding:40px 20px;text-align:center;color:#7c8f9f;background:#fff;border:1px dashed #cfdbe6;border-radius:16px}

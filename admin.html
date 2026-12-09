@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>River Tech — Central Administrativa</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="financeiro.css">
+</head>
+<body class="central-admin-page">
+<header class="central-topbar">
+  <a class="central-brand" href="admin.html" aria-label="River Tech Central">
+    <img src="img/logo.png" alt="River Tech" class="central-logo">
+    <span><b>RIVER TECH</b><small>CENTRAL DE SISTEMAS</small></span>
+  </a>
+  <div class="central-top-actions">
+    <button id="notificationBell" class="notification-bell" type="button" aria-label="Abrir notificações" title="Notificações">
+      <span aria-hidden="true">♢</span><span class="notification-bell-label">Notificações</span><span id="notificationBellCount" class="notification-bell-count" hidden>0</span>
+    </button>
+    <span class="admin-pill">ADMINISTRADOR</span>
+    <button id="out" class="secondary top-logout">Sair</button>
+  </div>
+</header>
+
+<main class="central-admin-shell">
+  <section class="central-admin-hero">
+    <div>
+      <span class="eyebrow">CONTROLE CENTRAL</span>
+      <h1>Administração</h1>
+      <p>Gerencie clientes, acessos e módulos da plataforma River Tech em um só lugar.</p>
+    </div>
+    <button id="new" class="primary-action">+ Novo cliente</button>
+  </section>
+
+  <nav class="admin-section-nav" aria-label="Áreas administrativas">
+    <button type="button" class="admin-tab active" data-admin-tab="clientes">Clientes e acessos</button>
+    <button type="button" class="admin-tab" data-admin-tab="integracoes">Integrações e fontes de dados</button>
+    <button type="button" class="admin-tab" data-admin-tab="comercial">Planos, módulos e preços</button>
+    <button type="button" class="admin-tab" data-admin-tab="financeiro">Financeiro e cobranças</button>
+    <button type="button" class="admin-tab" data-admin-tab="notificacoes">Notificações</button>
+  </nav>
+
+  <section id="clientesPanel" class="central-admin-workspace">
+    <aside class="client-sidebar">
+      <div class="sidebar-head">
+        <div><h2>Clientes</h2><span id="clientCount">0 clientes</span></div>
+        <button id="refresh" class="icon-button" title="Atualizar lista">↻</button>
+      </div>
+      <div id="clients" class="client-list"><div class="loading-state">Carregando clientes...</div></div>
+    </aside>
+
+    <section id="details" class="client-details">
+      <div class="empty-selection">
+        <div class="empty-icon">👥</div>
+        <h2>Selecione um cliente</h2>
+        <p>Escolha um cliente ao lado para visualizar e controlar os módulos liberados.</p>
+        <button id="emptyNew" class="primary-action">+ Cadastrar primeiro cliente</button>
+      </div>
+    </section>
+  </section>
+
+  <section id="integracoesPanel" class="admin-extra-panel" hidden>
+    <div class="admin-extra-heading"><div><span class="eyebrow">CONFIGURAÇÃO TÉCNICA</span><h2>Integrações e fontes de dados</h2><p>Selecione o cliente e configure a origem que alimentará o Dashboard. Esta área é exclusiva do Administrador Geral.</p></div><button id="refreshIntegrations" class="secondary" type="button">Atualizar</button></div>
+    <div class="integration-admin-layout">
+      <aside class="admin-extra-card integration-picker"><label for="integrationClient">Cliente da Central</label><select id="integrationClient"><option value="">Carregando clientes...</option></select><div id="integrationClientInfo" class="billing-client-summary">Selecione um cliente para configurar a integração.</div></aside>
+      <form id="integrationForm" class="admin-extra-card integration-form" hidden>
+        <div class="panel-title"><div><h3>Fonte de dados do Dashboard</h3><p>O cliente não precisa configurar nenhum detalhe técnico.</p></div><span id="integrationStatus" class="selection-count">Não configurado</span></div>
+        <div class="integration-fields">
+          <div><label for="integrationType">Tipo de conexão</label><select id="integrationType" required><option value="ERP">River Tech ERP (integração nativa)</option><option value="API">Outro sistema via API</option><option value="CSV">Importação CSV</option></select></div>
+          <div><label for="integrationName">Nome da fonte</label><input id="integrationName" required maxlength="120" placeholder="Ex.: River Tech ERP da empresa"></div>
+          <div id="integrationCompanyWrap" class="integration-wide"><label for="integrationCompany">Empresa vinculada no ERP</label><select id="integrationCompany"><option value="">Selecione a empresa...</option></select><small>Somente empresas ativas e não bloqueadas podem ser vinculadas. Cada empresa pode pertencer a um único cliente da Central.</small></div>
+          <div id="integrationApiWrap" class="integration-wide" hidden><label for="integrationEndpoint">Endpoint HTTPS da API</label><input id="integrationEndpoint" type="url" placeholder="https://sistema.externo.com/api/dashboard"><small>Esta etapa registra o endpoint. Autenticação e mapeamento de dados serão configurados em etapa própria, sem armazenar tokens no navegador.</small></div>
+        </div>
+        <div id="integrationMessage" class="form-message" aria-live="polite"></div>
+        <div class="integration-actions"><button id="saveIntegration" class="primary-action" type="submit">Salvar fonte de dados</button><button id="disableIntegration" class="danger-outline" type="button">Desativar vínculo ERP</button></div>
+        <div class="integration-wide" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border,#dbe2ea)">
+          <h3>Teste independente de API externa</h3>
+          <p>Consulta a DummyJSON pelo servidor da Central. Este teste não salva fonte, não altera o vínculo ERP e não modifica dados do cliente.</p>
+          <button id="testDummyJson" class="secondary" type="button">Testar conexão com DummyJSON</button>
+          <div id="integrationApiTest" class="form-message" aria-live="polite" style="margin-top:10px" hidden></div>
+          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border,#dbe2ea)">
+            <h3>Mapeamento de produtos externos</h3>
+            <p>Converte uma amostra de produtos da DummyJSON para o padrão interno de leitura da River Tech. A prévia é somente leitura: não grava produtos nem altera estoque, fonte ativa ou vínculo ERP.</p>
+            <button id="previewDummyJsonMapping" class="secondary" type="button">Visualizar mapeamento de produtos</button>
+            <div id="dummyJsonMappingResult" aria-live="polite" hidden style="margin-top:12px"></div>
+          </div>
+          <div style="margin-top:18px;padding-top:16px;border-top:1px solid var(--border,#dbe2ea)">
+            <div class="panel-title"><div><h3>Histórico de consultas externas</h3><p>Registro das consultas DummyJSON e das prévias de mapeamento realizadas para este cliente.</p></div><button id="refreshDummyJsonHistory" class="secondary" type="button">Atualizar histórico</button></div>
+            <div id="dummyJsonHistoryResult" aria-live="polite"><p class="muted">Selecione um cliente e clique em Atualizar histórico.</p></div>
+          </div>
+        </div>
+      </form>
+      <div id="integrationEmpty" class="admin-extra-card integration-empty"><div class="empty-icon">🔗</div><h3>Selecione um cliente</h3><p>As fontes, o vínculo ERP e o estado da integração serão exibidos aqui.</p></div>
+    </div>
+    <div class="admin-extra-card integration-note"><strong>Importante</strong><p>O cadastro do cliente na Central é único. O vínculo com o ERP só é criado quando você selecionar uma empresa existente. O PDV continua vinculado à empresa ERP; não é necessário cadastrar o PDV separadamente no Dashboard.</p></div>
+  </section>
+
+  <section id="comercialPanel" class="admin-extra-panel" hidden>
+    <div class="admin-extra-heading"><div><span class="eyebrow">GESTÃO COMERCIAL</span><h2>Planos, módulos e preços</h2><p>Configure a tabela comercial que poderá ser exibida no site da River Tech.</p></div><button id="addCatalogItem" class="primary-action" type="button">+ Novo serviço</button></div>
+    <div id="catalogEditor" class="admin-extra-card"><div class="loading-state">Carregando catálogo...</div></div>
+    <div class="admin-extra-heading compact"><div><span class="eyebrow">PACOTES COMERCIAIS</span><h2>Planos de assinatura</h2><p>Os preços são comerciais e não alteram permissões técnicas nem limites de PDV.</p></div><button id="addPlan" class="secondary" type="button">+ Novo plano</button></div>
+    <div id="plansEditor" class="admin-extra-card"><div class="loading-state">Carregando planos...</div></div>
+    <p id="commercialMessage" class="form-message" aria-live="polite"></p>
+  </section>
+
+  <section id="financeiroPanel" class="admin-extra-panel" hidden>
+    <div class="admin-extra-heading"><div><span class="eyebrow">CONTROLE FINANCEIRO</span><h2>Contratos e cobranças</h2><p>Configure o valor de cada cliente, gere boletos e registre pagamentos recebidos diretamente.</p></div></div>
+    <div class="billing-admin-layout">
+      <aside class="billing-client-picker"><label for="billingClient">Selecionar cliente</label><select id="billingClient"><option value="">Selecione...</option></select><div id="billingClientSummary" class="billing-client-summary">Selecione uma empresa para configurar o financeiro.</div></aside>
+      <div class="billing-admin-content">
+        <form id="billingContractForm" class="admin-extra-card" hidden>
+          <div class="panel-title"><div><h3>Configuração comercial e de cobrança</h3><p>Defina as condições específicas deste cliente.</p></div><span id="billingContractStatus" class="selection-count">Não configurado</span></div>
+          <div class="billing-form-grid">
+            <div class="field-wide"><label for="billingPlan">Plano comercial</label><select id="billingPlan"><option value="">Personalizado / sem plano</option></select></div>
+            <div><label for="billingAmount">Valor mensal (R$)</label><input id="billingAmount" type="number" min="0" step="0.01" required></div>
+            <div><label for="billingDueDay">Dia de vencimento</label><input id="billingDueDay" type="number" min="1" max="28" value="10" required></div>
+            <div><label for="billingDiscount">Desconto por antecipação (%)</label><input id="billingDiscount" type="number" min="0" max="100" step="0.01" value="0"></div>
+            <div><label for="billingDiscountDays">Dias antes para desconto</label><input id="billingDiscountDays" type="number" min="0" max="28" value="0"></div>
+            <div><label for="billingFine">Multa por atraso (%)</label><input id="billingFine" type="number" min="0" max="100" step="0.01" value="2"></div>
+            <div><label for="billingInterest">Juros ao mês (%)</label><input id="billingInterest" type="number" min="0" max="100" step="0.01" value="1"></div>
+            <div><label for="billingGrace">Dias de tolerância</label><input id="billingGrace" type="number" min="0" max="60" value="3"></div>
+            <div><label for="billingDocument">CPF/CNPJ do pagador (para boleto)</label><input id="billingDocument" inputmode="numeric" placeholder="Somente números ou com pontuação"></div>
+            <div><label for="billingEmail">E-mail para cobrança</label><input id="billingEmail" type="email" placeholder="Se vazio, usa o e-mail de acesso"></div>
+            <div><label for="billingPhone">Celular do pagador (opcional)</label><input id="billingPhone" inputmode="tel" placeholder="DDD + número"></div>
+            <div class="field-wide"><label for="billingNotes">Observações do contrato</label><textarea id="billingNotes" rows="2" placeholder="Condições especiais, serviços adicionais etc."></textarea></div>
+          </div>
+          <div class="billing-checks"><label><input id="billingActive" type="checkbox" checked> Cobrança ativa</label><label><input id="billingAutoRenew" type="checkbox" checked> Renovar o acesso após confirmação do pagamento</label></div>
+          <div class="modal-actions"><button id="saveBillingContract" class="primary-action" type="submit">Salvar configuração</button></div>
+        </form>
+        <div id="billingActions" class="admin-extra-card" hidden>
+          <div class="billing-generate-row"><div><h3>Nova cobrança</h3><p>Gera um boleto registrado pela integração Asaas.</p></div><div><label for="billingReference">Referência (mês)</label><input id="billingReference" type="month"></div><div><label for="billingDueDate">Vencimento</label><input id="billingDueDate" type="date"></div><button id="generateBoleto" class="primary-action" type="button">Gerar boleto</button><button id="recordDirectPayment" class="secondary" type="button">Registrar pagamento direto</button><button id="generateAllBoletos" class="secondary" type="button">Gerar boletos de todos os clientes</button></div>
+          <div id="billingActionMessage" class="form-message" aria-live="polite"></div>
+        </div>
+        <div class="admin-extra-card" id="billingInvoicesCard" hidden><div class="panel-title"><div><h3>Histórico de cobranças</h3><p>Boletos, pagamentos e confirmações manuais.</p></div><button id="refreshBilling" class="secondary" type="button">Atualizar</button></div><div id="billingInvoices"><div class="loading-state">Selecione um cliente.</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notificacoesPanel" class="admin-extra-panel" hidden>
+    <div class="admin-extra-heading"><div><span class="eyebrow">COMUNICAÇÃO FINANCEIRA</span><h2>Notificações</h2><p>Histórico de avisos registrados automaticamente a partir dos eventos das cobranças.</p></div><div class="notification-heading-actions"><button id="markAllNotificationsRead" class="secondary" type="button">Marcar todas como lidas</button><button id="refreshNotifications" class="secondary" type="button">Atualizar histórico</button></div></div>
+    <div class="notification-summary" id="notificationSummary">Carregando notificações...</div>
+    <div class="admin-extra-card"><div class="notification-filters"><label>Cliente <select id="notificationClient"><option value="">Todos os clientes</option></select></label><label>Tipo <select id="notificationType"><option value="">Todos</option><option value="cobranca_gerada">Cobrança gerada</option><option value="lembrete_vencimento">Lembrete</option><option value="pagamento_confirmado">Pagamento confirmado</option><option value="cobranca_vencida">Cobrança vencida</option></select></label></div><div id="notificationsList"><div class="loading-state">Carregando...</div></div></div>
+    <p class="notification-note">Os avisos financeiros são registrados na Central. A rotina diária de lembretes de 5 e 1 dia está agendada para as 08h (horário de Brasília). O envio por e-mail permanece desativado.</p>
+  </section>
+</main>
+<footer class="central-footer admin-footer">© 2026 River Tech — Todos os direitos reservados.</footer>
+
+<!-- NOVO CLIENTE -->
+<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="newClientTitle">
+  <div class="modal-card wide-modal">
+    <div class="modal-head"><div><span class="eyebrow">NOVO ACESSO</span><h2 id="newClientTitle">Cadastrar cliente</h2></div><button id="close" class="modal-close" aria-label="Fechar">×</button></div>
+    <p class="modal-intro">Crie o acesso do cliente e escolha os módulos que estarão disponíveis para ele.</p>
+    <form id="cf">
+      <div class="form-grid">
+        <div><label for="cn">Nome do cliente</label><input id="cn" required placeholder="Ex.: Mercado Central"></div>
+        <div><label for="cc">Código</label><input id="cc" placeholder="Ex.: CLI-001"></div>
+        <div><label for="ce">E-mail de acesso</label><input id="ce" type="email" required placeholder="cliente@empresa.com"></div>
+        <div><label for="cp">Senha inicial</label><input id="cp" type="password" minlength="6" required placeholder="Mínimo 6 caracteres"></div>
+      </div>
+      <div class="module-picker"><div class="picker-title"><strong>Módulos liberados</strong><span>Rádio Indoor vem selecionada por padrão.</span></div><div id="mods" class="module-check-grid"></div></div>
+      <div id="cm" class="form-message"></div>
+      <div class="modal-actions"><button type="button" id="cancelNew" class="secondary">Cancelar</button><button type="submit" class="primary-action">Cadastrar cliente</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- REDEFINIR SENHA -->
+<div id="passwordModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+  <div class="modal-card small-modal">
+    <div class="modal-head"><div><span class="eyebrow">SEGURANÇA</span><h2 id="passwordTitle">Redefinir senha</h2></div><button id="closePassword" class="modal-close" aria-label="Fechar">×</button></div>
+    <p id="passwordClientName" class="modal-intro"></p>
+    <form id="passwordForm">
+      <label for="newPassword">Nova senha</label><input id="newPassword" type="password" minlength="6" required placeholder="Mínimo 6 caracteres">
+      <div id="passwordMessage" class="form-message"></div>
+      <div class="modal-actions"><button type="button" id="cancelPassword" class="secondary">Cancelar</button><button type="submit" class="primary-action">Salvar nova senha</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="supabase.js"></script>
+<script src="admin.js"></script>
+<script src="admin-comercial.js"></script>
+<script src="admin-integrations.js"></script>
+</body>
+</html>

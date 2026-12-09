@@ -1,0 +1,14 @@
+﻿# Arquivos secretos
+.env
+**/.env
+
+# Arquivos temporários do Python
+__pycache__/
+*.py[cod]
+
+# Ambientes virtuais
+.venv/
+venv/
+
+# Dependências
+node_modules/

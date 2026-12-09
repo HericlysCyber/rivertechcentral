@@ -1,0 +1,10 @@
+{
+  "name": "Ponto River Tech",
+  "short_name": "Ponto",
+  "start_url": "rh-ponto.html",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#0f2a44",
+  "theme_color": "#0f2a44",
+  "icons": [{ "src": "img/logo.png", "sizes": "any", "type": "image/png" }]
+}
